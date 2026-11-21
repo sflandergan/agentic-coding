@@ -161,6 +161,12 @@
           "git reset --hard *": "ask",
           "npx skills *": "ask",
 
+          "rm -- .temp/*": "allow",
+          "rm -- \".temp/*\"": "allow",
+          "rm -- *..*": "deny",
+          "rm -- .temp/* /*": "deny",
+          "rm -- \".temp/*\" /*": "deny",
+          
           "rm *..*": "deny",
           "sed -i *": "deny",
           "sed *-i*": "deny",
