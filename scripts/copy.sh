@@ -288,7 +288,31 @@ SKIPPED=()
 COPIED=()
 
 # ---------------------------------------------------------------------------
-# 7. AGENTS.md and CLAUDE.md handling
+# 7a. Classify existing opencode.json before the first target write
+# ---------------------------------------------------------------------------
+# A file carrying both the native `agents` and legacy `agent` namespaces cannot
+# be merged deterministically, so it stops before any target write. The
+# classified namespace is reused by the merge step below.
+AGENT_KEY=""
+if [[ -f "$TARGET/opencode.json" ]]; then
+  agent_shape=$(jq -r '
+    (has("agents")) as $native | (has("agent")) as $legacy |
+    if $native and $legacy then "mixed" elif $native then "native" else "legacy" end
+  ' "$TARGET/opencode.json") || die "Unable to parse '$TARGET/opencode.json'."
+
+  if [[ "$agent_shape" == "mixed" ]]; then
+    die "opencode.json declares both 'agents' and 'agent'. Reconcile it into one namespace first, then rerun copy; nothing was changed."
+  fi
+
+  if [[ "$agent_shape" == "native" ]]; then
+    AGENT_KEY="agents"
+  else
+    AGENT_KEY="agent"
+  fi
+fi
+
+# ---------------------------------------------------------------------------
+# 7b. AGENTS.md and CLAUDE.md handling
 # ---------------------------------------------------------------------------
 if [[ -s "$TARGET/AGENTS.md" ]]; then
   echo ""
@@ -316,41 +340,47 @@ else
   COPIED+=("CLAUDE.md (new)")
 fi
 
-# ---------------------------------------------------------------------------
-# 8. opencode.json handling
-# ---------------------------------------------------------------------------
 if [[ -f "$TARGET/opencode.json" ]]; then
+  # AGENT_KEY was classified in section 7a before any target write.
   if [[ "$OVERRIDE_MODELS" == "true" ]]; then
-    # Overlay the selected model profile onto the existing file. For each
-    # staged agent: take the staged model, take the staged variant when the
-    # profile provides one (dropping a stale target variant otherwise), and
-    # retain the staged subagent mode for worker entries. Permissions,
-    # prompts, colors, modes not set by the profile, and any other existing
-    # per-agent customization are preserved.
-    jq -s '
+    # Overlay the selected profile's models onto the existing file. Each staged
+    # agent contributes only its model, the subagent mode, and the `disabled`
+    # flag. A profile's variant is encoded in the model identifier as
+    # `provider/model#variant`, so the whole staged value is written and any
+    # stale separate `variant` key is dropped. Only a `model` field makes an
+    # agent a model override, so plan-style entries keep their staged `disabled`
+    # flags but gain no null model. Permissions, prompts, colors, modes not set
+    # by the profile, and other per-agent customization are preserved. A
+    # legacy-only target receives the title model in `small_model` and never
+    # gains a competing native namespace.
+    jq -s --arg agent_key "$AGENT_KEY" '
       .[0] as $existing | .[1] as $staged |
+      ($staged.agents // {}) as $profiles |
+      def profile_model:
+        .model + (if has("variant") then "#" + .variant else "" end);
       $existing
       | .model = ($staged.model // $existing.model)
-      | .small_model = ($staged.small_model // $existing.small_model)
-      | .agent = (
-          reduce ($staged.agent // {} | to_entries[]) as $e
-            ($existing.agent // {};
+      | if $agent_key == "agent" and ($profiles.title.model // null) != null
+        then .small_model = $profiles.title.model else . end
+      | .[$agent_key] = (
+          reduce ($profiles | to_entries[] | select(.key != "title")) as $e
+            ($existing[$agent_key] // {};
              .[$e.key] = (
-               (.[$e.key] // $e.value)
-               | .model = $e.value.model
-               | if ($e.value | has("variant")) then .variant = $e.value.variant
-                 else del(.variant)
-                 end
+               (.[$e.key] // {})
+               | if ($e.value | has("model")) then
+                   .model = ($e.value | profile_model) | del(.variant)
+                 else . end
                | if ($e.value | has("mode")) then .mode = $e.value.mode else . end
+               | if ($e.value | has("disabled")) then .disabled = $e.value.disabled else . end
              ))
         )
     ' "$TARGET/opencode.json" "$STAGE/opencode.json" > "$STAGE/opencode.json.tmp"
     mv "$STAGE/opencode.json.tmp" "$TARGET/opencode.json"
     COPIED+=("opencode.json (models overridden)")
   else
-    jq -s '
+    jq -s --arg agent_key "$AGENT_KEY" '
       .[0] as $existing | .[1] as $staged |
-      $existing | .agent = (($staged.agent // {}) * ($existing.agent // {}))
+      $existing | .[$agent_key] = (($staged.agents // {}) * ($existing[$agent_key] // {}))
     ' "$TARGET/opencode.json" "$STAGE/opencode.json" > "$STAGE/opencode.json.tmp"
     mv "$STAGE/opencode.json.tmp" "$TARGET/opencode.json"
     COPIED+=("opencode.json (merged agent entries)")

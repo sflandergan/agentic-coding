@@ -1,8 +1,6 @@
 ---
-description: Hidden worker that implements one task from a plan with verification and commit.
+description: Worker that implements one task from a plan with verification and commit.
 mode: subagent
-hidden: true
-temperature: 0.3
 permission:
   edit: allow
   bash:

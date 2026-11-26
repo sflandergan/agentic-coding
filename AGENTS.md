@@ -68,15 +68,13 @@ This repo's own agent runtime follows the build-with-skills model: OpenCode's
 `build` agent (`default_agent`) loads the `agent-*` skills from `.agents/skills/`
 instead of switching between primary agents. Only workers exist as agents:
 
-- `explore` (read-only) and `implement-task` (hidden worker) in OpenCode,
+- `explore` (read-only) and `implement-task` in OpenCode,
   configured in `opencode.json` and `.opencode/agents/implement-task.md`.
 - `.claude/agents/explore.md` (symlink to `agents/claude/explore.md`) and
   `.claude/agents/implement-task.md` in Claude Code.
 - Permissions live in `opencode.json` (`build`, `explore`, global) and
   `.claude/settings.json`; different runtimes, no shared source, so keep them in
   sync by hand.
-- `.opencode/plugins/mistral-3rd-party*` adapts Mistral-hosted GLM 5.3, GLM 5.3 Flash, and DeepSeek V4.1 Flash for OpenCode V1.
-  Run its tests from `.opencode/` with `bun test ./plugins/mistral-3rd-party/test`.
 
 Skills under `.agents/skills/` that are not symlinks into `skills/` and are not
 manifest third-party skills must declare `metadata.internal: true` in their
