@@ -26,6 +26,25 @@ Only include these when they add genuine value. Most ADRs won't need them.
 
 Scan `docs/adr/` for the highest existing number and increment by one.
 
+## Index
+
+`docs/adr/index.md` is the catalogue of decisions. Every ADR has one row in it.
+Create the index together with the first ADR; do not leave it empty once an ADR
+exists. Read the index first when looking for an existing decision, then open
+the linked ADR.
+
+When an ADR is created, renamed, or changes status, update its row in the same
+change:
+
+| Number | Title | Status | Path |
+|---|---|---|---|
+| 0002 | Switch the public API to GraphQL | proposed | [0002-switch-public-api-from-rest-to-graphql.md](0002-switch-public-api-from-rest-to-graphql.md) |
+
+- Use the file number, the heading without `#`, and the ADR's own status.
+- Keep rows in number order and make Path a relative link to the ADR file.
+- Update the status column when a decision is accepted, superseded, deprecated,
+  or revised.
+
 ## When to offer an ADR
 
 All three of these must be true:

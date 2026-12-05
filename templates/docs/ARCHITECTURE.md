@@ -18,7 +18,7 @@ Describe the top-level packages, services, or apps. List each module with a one-
 | Logging rules | `docs/LOGGING.md` |
 | Bounded contexts | `CONTEXT-MAP.md` |
 | Context glossary | `docs/contexts/<context>/CONTEXT.md` |
-| Decisions | `docs/adr/` |
+| Decisions | `docs/adr/index.md` |
 | Features | `docs/features/` |
 
 ## Adding a New Area

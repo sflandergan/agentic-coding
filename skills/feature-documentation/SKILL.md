@@ -21,7 +21,7 @@ A feature map gives a compact overview of what has been built for a named capabi
 2. Read the feature index: `docs/features/index.md`. Read neighboring maps to detect overlap.
 3. Verify the current package roots and stable entry points in source.
 4. Load applicable architecture guides independently for correctness; do not add them as map back-references.
-5. Read only ADRs whose non-obvious decisions may constrain the capability.
+5. When `docs/adr/index.md` exists, read it to find candidate decisions first; then read only ADRs whose non-obvious decisions may constrain the capability.
 6. Decide to create, update, merge, rename, remove, or omit the map before writing.
 
 ## Default shape
@@ -51,11 +51,12 @@ and the boundary with adjacent capabilities.>
 - Include an ADR only when its decision directly constrains extension and is non-obvious beyond general guides.
 - Create or update an ADR only when all three conditions hold: changing the decision would be meaningfully costly, the result is surprising without rationale, and genuine alternatives were considered and traded off.
 - If an implemented ADR-worthy decision lacks reliable evidence of alternatives or rationale, stop and ask the owner; never fabricate a retrospective ADR.
+- Follow `ADR-FORMAT.md` when creating or updating an ADR: its file and its row in `docs/adr/index.md` change together.
 
 ## Handoff checks
 
 - Every listed package or entry point exists.
-- Every ADR link resolves and its decision actually constrains the capability.
+- Every ADR link resolves, its decision actually constrains the capability, and its index row matches the file.
 - The map does not duplicate a neighboring capability or split API/UI without independent value.
-- The index is synchronized atomically with every map addition, merge, rename, or removal.
+- The feature index is synchronized atomically with every map addition, merge, rename, or removal.
 - Prose is present tense and contains no dates, branches, PRs, plans, status, tests, or verification history.

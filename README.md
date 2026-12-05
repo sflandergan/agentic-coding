@@ -231,6 +231,7 @@ Under `docs/`:
 
 - `CONTEXT-MAP.md`
 - `docs/contexts/placeholder/CONTEXT.md`
+- `docs/adr/index.md`
 - `docs/adr/0001-record-architecture-decisions.md`
 - `docs/adr/ADR-TEMPLATE.md`
 - `docs/features/index.md`

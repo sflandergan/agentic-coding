@@ -9,7 +9,7 @@
 - Existing `docs/features/<feature>.md`, if present
 - `docs/features/index.md` — the feature index
 - `CONTEXT-MAP.md` and relevant `docs/contexts/<context>/CONTEXT.md` glossaries for reconciliation
-- `docs/adr/` for documented decisions
+- `docs/adr/index.md` — catalogue of recorded decisions; open listed ADRs as relevant
 
 ## Verify
 

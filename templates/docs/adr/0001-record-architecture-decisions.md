@@ -32,6 +32,7 @@ Chosen option: **ADR in Markdown** using the [MADR](https://adr.github.io/madr/)
 - The title is a short imperative verb phrase describing the decision.
 - The status field tracks the decision lifecycle: proposed → accepted → rejected/deprecated/superseded.
 - An ADR template is provided at `docs/adr/ADR-TEMPLATE.md`.
+- An index at `docs/adr/index.md` lists every ADR; its row is updated when an ADR is created, renamed, or changes status.
 
 ### Pros
 
@@ -44,9 +45,10 @@ Chosen option: **ADR in Markdown** using the [MADR](https://adr.github.io/madr/)
 
 - Overhead: requires discipline to write a record for every significant decision.
 - Maintenance: superseded decisions must not be deleted; they are superseded by reference.
-- Discoverability gap: contributors must know to check `docs/adr/`.
+- Discoverability gap: contributors must know to check `docs/adr/index.md`.
 
 ## Links
 
 - [MADR project](https://adr.github.io/madr/)
 - ADR template: `docs/adr/ADR-TEMPLATE.md`
+- ADR index: `docs/adr/index.md`
