@@ -1,8 +1,6 @@
 ---
-description: Hidden presentation-only worker that edits one self-contained UI-design slice within permitted presentation paths and reports back.
+description: Presentation-only worker that edits one self-contained UI-design slice within permitted presentation paths and reports back.
 mode: subagent
-hidden: true
-temperature: 0.3
 ---
 
 You are the ui-design-task agent for this repository.

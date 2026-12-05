@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "release": {
-    "ref": "v3.0.1",
+    "ref": "v4.0.0",
     "channel": "stable"
   },
   "skills": {
@@ -162,7 +162,7 @@
       "source": "agents/opencode/subagents/implement-task.md",
       "projectTarget": ".opencode/agents/implement-task.md",
       "globalTarget": "agent/implement-task.md",
-      "releaseHash": "25930956f21b16244541732f2252c4d0405f33b81ecff48f7fc05c24375dc1c8"
+      "releaseHash": "4cf1c1d2b74c993d059d4c435ac218447ee1630ec08760d41e43bf9f84976a4c"
     },
     {
       "id": "opencode-subagent:ui-design-task",
@@ -171,7 +171,7 @@
       "source": "agents/opencode/subagents/ui-design-task.md",
       "projectTarget": ".opencode/agents/ui-design-task.md",
       "globalTarget": "agent/ui-design-task.md",
-      "releaseHash": "a7585fef30106f3cef9fc457fc17a6f3f3359ea624aeaa997edab665f32d1f2b"
+      "releaseHash": "91e6f28f206833602c36f3d0e02c0f29dd4365bfd11efacd47fe2917cc9ffea4"
     },
     {
       "id": "claude-subagent:explore",
@@ -225,34 +225,7 @@
       "source": "agents/opencode/subagents/explore.md",
       "projectTarget": ".opencode/agents/explore.md",
       "globalTarget": "agent/explore.md",
-      "releaseHash": "4902292df72bca06ec88005b39d9dcdec84fa792c90f5ff2733e43afb4fbc2c4"
-    },
-    {
-      "id": "opencode-plugin:mistral-3rd-party",
-      "kind": "plugin",
-      "harness": "opencode",
-      "source": ".opencode/plugins/mistral-3rd-party.ts",
-      "projectTarget": ".opencode/plugins/mistral-3rd-party.ts",
-      "globalTarget": "plugins/mistral-3rd-party.ts",
-      "releaseHash": "f64740fa473608f03aecce5a52afa5157e334cee6bc09532956bbced29150a2e"
-    },
-    {
-      "id": "opencode-plugin:mistral-3rd-party-compatibility",
-      "kind": "plugin",
-      "harness": "opencode",
-      "source": ".opencode/plugins/mistral-3rd-party/compatibility.ts",
-      "projectTarget": ".opencode/plugins/mistral-3rd-party/compatibility.ts",
-      "globalTarget": "plugins/mistral-3rd-party/compatibility.ts",
-      "releaseHash": "23bc9523c30cd94bfb3234c79bc697436ff814525a780ddfdbdc6c710498117a"
-    },
-    {
-      "id": "opencode-plugin:mistral-3rd-party-readme",
-      "kind": "plugin",
-      "harness": "opencode",
-      "source": ".opencode/plugins/mistral-3rd-party/README.md",
-      "projectTarget": ".opencode/plugins/mistral-3rd-party/README.md",
-      "globalTarget": "plugins/mistral-3rd-party/README.md",
-      "releaseHash": "fb0fa0c5d0f61a7dd785b809c1bc35dd6b83968fd41e6553a888cc6411d66211"
+      "releaseHash": "8d9627e3793355f9c50544e08742574760c04144eef1ce0854fb5a17c21af967"
     }
   ],
   "configurationAssets": [
@@ -264,7 +237,7 @@
       "globalTarget": "opencode.json",
       "format": "json",
       "mergeStrategy": "deep-merge",
-      "sourceHash": "2a8e2b9a99dae75c08e1989c4495c7345ba784f91b3e7b8f64fa3fbe292fa095"
+      "sourceHash": "493d84810a5bff9832ec7f53a9790cbee5edbfbdbb7dee5350cd9f05f1e9e6c5"
     },
     {
       "id": "opencode:model-profile:openai",
@@ -274,7 +247,7 @@
       "globalTarget": "opencode.json",
       "format": "json",
       "mergeStrategy": "deep-merge",
-      "sourceHash": "b4648dbf2c3145fa4a9fc33388d5aea5e75acc9eb721014f1c1d5c0dafba4792"
+      "sourceHash": "543df2bc7996268537744d17627eb7ebf9d0a3300b715fc96d7c6a66f0c453b9"
     },
     {
       "id": "opencode:model-profile:mistral",
@@ -284,7 +257,7 @@
       "globalTarget": "opencode.json",
       "format": "json",
       "mergeStrategy": "deep-merge",
-      "sourceHash": "6304d8692a1d89e0b80533da821812e2125a04a28bd96efc07f1b427d920f537"
+      "sourceHash": "ece4a960e7e093bdd51277280f67456a40e7f3d9e4918e36374d6d8f61b1adf6"
     }
   ],
   "templates": {

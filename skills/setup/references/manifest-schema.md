@@ -42,11 +42,10 @@ manifest whose `schemaVersion` is unsupported before applying any category.
   and logical global targets, and a lowercase SHA-256 `releaseHash` of that
   source. Worker agents use IDs `opencode-subagent:<name>`,
   `claude-subagent:<name>`, or `codex-subagent:<name>`. Plugin entries ship
-  harness runtime files that are not agents; the Mistral 3rd-party compatibility plugin
-  entries use IDs `opencode-plugin:mistral-3rd-party`,
-  `opencode-plugin:mistral-3rd-party-compatibility`, and
-  `opencode-plugin:mistral-3rd-party-readme`, whose project targets mirror their
-  sources under `.opencode/plugins/`.
+  harness runtime files that are not agents; their IDs use
+  `opencode-plugin:<name>`, their project targets mirror their sources under
+  `.opencode/plugins/`, and their logical global targets are relative to the
+  OpenCode `plugins/` directory.
 - **`configurationAssets`** — the complete inventory of harness configuration
   contributions. Each entry has an ID, harness, source, project/global
   targets, format, merge strategy, and lowercase SHA-256 `sourceHash`.
@@ -77,12 +76,14 @@ manifest whose `schemaVersion` is unsupported before applying any category.
   excluding its covered authored skills from Vercel CLI management.
 - **`retired`** — array of asset or skill identifiers no longer shipped, such
   as the former `opencode-primary:<name>` agents whose project target was
-  `.opencode/agents/<name>.md`. Present these as proposed removals and obtain
-  approval before deleting anything. `retired` entries are bare asset
-  identifiers without target paths. Setup derives a removal target only for
-  identifiers this schema defines (`opencode-primary:<name>`); retiring
-  `opencode-plugin:*` identifiers requires a target-derivation rule added in
-  the release that retires them.
+  `.opencode/agents/<name>.md`. In adoption and managed workflows, propose
+  removals for known retirement targets present on disk and obtain approval
+  before deleting them. `retired` entries are bare asset identifiers without
+  target paths. Setup derives a removal target for
+  `opencode-primary:<name>` from `.opencode/agents/<name>.md`. A recorded
+  `managedAssets` entry whose asset ID is absent from the selected
+  `nativeAssets` is a managed retirement; setup resolves its target from the
+  recorded project or global scope.
 
 Native and configuration sources must exist in the selected release. `agent`
 and `subagent` native asset IDs exactly cover the OpenCode, Claude Code, and
@@ -98,7 +99,7 @@ harness home:
 | OpenCode | `${XDG_CONFIG_HOME:-$HOME/.config}/opencode` | `agent/<name>.md` | `opencode.json` |
 
 Plugin native assets for OpenCode resolve their logical global targets under the
-OpenCode `plugins/` directory, for example `plugins/mistral-3rd-party.ts`.
+OpenCode `plugins/` directory, for example `plugins/example-plugin.ts`.
 
 OpenCode worker agents, including the `explore` override of the built-in
 agent, use the `agent/` global directory. Missing
@@ -109,10 +110,9 @@ is compatible.
 
 ## Compatibility and self-refresh
 
-The selected release must declare a supported schema version. A changed
-`setup` skill is handled before ordinary reconciliation: install only the new
-`setup` skill through `npx skills add`, make no release-state change, delete
-the fetched checkout, and ask the user to reinvoke setup.
+Require a supported schema version. For a managed installation, run the
+[setup refresh check](managed-preparation.md#refresh-setup) at the point
+specified by [managed workflow routing](modes.md#managed-installations).
 
 An unchanged setup skill may consume a newer manifest only when that manifest
 explicitly declares a schema version compatible with this setup skill. A newer
@@ -142,5 +142,5 @@ in its frontmatter. Install only names from `skills.authored` and
 `skills.thirdParty`. Do not build an install list by enumerating
 `.agents/skills/`, `.claude/skills/`, or another agent skill directory; the
 Vercel CLI wildcard is permitted only after the preflight in
-[installation.md](installation.md) step 5 confirms the repo-internal names are
-absent.
+[Install authored skills](install-assets.md#install-authored-skills) confirms
+the repo-internal names are absent.

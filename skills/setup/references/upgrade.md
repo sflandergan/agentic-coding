@@ -1,155 +1,113 @@
 # Upgrade, repair, and reconfiguration
 
-Use this workflow for a managed upgrade, repair, or reconfiguration. Keep the
-installed release in place until the required operations and final verification
-succeed.
-
-## Read state and resolve the release
-
-1. Require a clean tree and read the immutable installed release, actual CLI
-   lock state, plugin inventory, and native hashes before proposing changes:
-
-   ```bash
-   test -z "$(git status --porcelain)"
-   repository_root="$(git rev-parse --show-toplevel)"
-   cat "$repository_root/.agentic-coding.json"
-   case "$(jq -r '.scope.skills' "$repository_root/.agentic-coding.json")" in
-     project)
-       lock_path="$repository_root/skills-lock.json"
-       cat "$lock_path"
-       ;;
-     global)
-       if [ -n "${XDG_STATE_HOME:-}" ]; then
-         lock_path="$XDG_STATE_HOME/skills/.skill-lock.json"
-       else
-         lock_path="$HOME/.agents/.skill-lock.json"
-       fi
-       cat "$lock_path"
-       ;;
-     *)
-       printf 'ERROR: unsupported scope.skills: %s\n' "$(jq -r '.scope.skills' "$repository_root/.agentic-coding.json")" >&2
-       exit 1
-       ;;
-   esac
-   lock_keys_before=""
-   if [ -f "$lock_path" ]; then
-     lock_keys_before="$(jq -r '.skills | keys[]' "$lock_path" | LC_ALL=C sort -u)"
-   fi
-   claude plugin list --json
-   codex plugin list --json
-   ```
-
-   Read `release.ref`, `release.channel`, and `release.commit` from the state
-   file. For every managed native target, resolve its project or harness-
-   logical path as defined by [manifest-schema.md](manifest-schema.md), then
-   compare the on-disk hash with its recorded `releaseHash`:
-
-   ```bash
-   test "$(bash scripts/hash-file.sh "$target")" = "$releaseHash"
-   ```
-
-2. Resolve the requested stable `latest`, exact semantic-version, or preview
-   release through [release.md](release.md). Validate its manifest with
-   [manifest-schema.md](manifest-schema.md), and use its immutable `commit` as
-   `$commit`. Do not resolve the release again during this run.
-
-## Refresh `setup` before ordinary work
-
-After the resolved source is available, compare the selected `setup` hash with
-the installed hash reported by the matching Vercel lock entry or plugin
-metadata. Classify ownership and hash once, then use exactly one of these
-branches:
-
-- **Selected `setup` hash equals installed hash:** continue. For a
-  **plugin-managed `setup` unchanged**, continue normally without requesting a
-  plugin update.
-- **Changed Vercel-managed `setup`:** install only `setup` from
-  `$toolkit_remote/tree/$commit`, using every selected non-plugin `--agent` and
-  the recorded project or global scope. For example:
-
-  ```bash
-  npx skills add "$toolkit_remote/tree/$commit" --skill setup --agent claude-code --agent opencode --agent codex --yes
-  npx skills add "$toolkit_remote/tree/$commit" --skill setup --agent claude-code --agent opencode --agent codex --yes --global
-  ```
-
-  Remove flags for unselected harnesses and plugin-managed harnesses; use only
-  the command matching the recorded scope. Preserve `.agentic-coding.json`,
-  stop, and ask the user to review and commit the refreshed skill and lockfile
-  before reinvoking setup.
-- **Changed plugin-managed `setup`:** tell the user which plugin owns it and
-  request that plugin's update. Preserve the release state, do not install a
-  Vercel-managed copy, and stop.
+Use this workflow after [managed workflow routing](modes.md#managed-installations)
+selects an ordinary upgrade, repair, or reconfiguration and the setup refresh
+check permits continuation. Keep the installed release in place until the
+required operations and verification succeed.
 
 ## Ordinary upgrade order
 
-After self-refresh permits continuation, show additions, updates, local
-modifications, retirements, configuration changes, and documentation additions
-with their owner, target, and current/resulting status. Use the difference
-summary and choices in [conflicts.md](conflicts.md) without inventing another
-conflict policy. Then perform these operations in order:
+Show additions, updates, local modifications, retirements, configuration
+changes, and documentation additions with their owner, target, and
+current/resulting status. Use the difference summary and choices in
+[conflicts.md](conflicts.md).
+
+For a run that changes OpenCode, require `opencode --version` to report 2.x.
+If the binary is missing or reports another major, show the
+[OpenCode V2 installation instructions](https://opencode.ai/docs/migrate-v1/#install-v2)
+and stop before applying the approved changes.
+
+When applying OpenCode changes, stop before any OpenCode write or state
+update if state records an `opencode-plugin:*` adapter absent from the
+selected manifest. Use the [profile preview](opencode-profile.md#preview-the-profile)
+to check the target and collect required configuration approvals. Collect any
+OpenCode retirement approvals before starting the operations below.
 
 1. Resolve each collision immediately before its operation through
    [conflicts.md](conflicts.md).
-2. Install the complete uncovered authored inventory from
-   `$toolkit_remote/tree/$commit`. An uncovered skill is authored content not
-   covered by a plugin for that harness. Use the scoped commands in
-   [installation.md](installation.md); one project-scope example is:
+2. [Install uncovered authored skills](install-assets.md#install-authored-skills)
+   from the selected immutable release.
+3. [Install selected pinned third-party skills](install-assets.md#install-third-party-skills).
+4. [Copy and verify approved native assets](install-assets.md#copy-native-assets).
+   Propose every manifest OpenCode native asset the target lacks, whether or
+   not `managedAssets` records it.
+5. Apply only the OpenCode configuration edits approved in the profile preview.
 
-   Follow the manifest-only installation rule and the mandatory `--list`
-   preflight in [installation.md](installation.md) step 5. Do not build an
-   install list by enumerating `.agents/skills/` or another agent skill
-   directory; the wildcard command below is permitted only after the preflight
-   confirms the four repo-internal names are absent.
+   Before editing an OpenCode file, copy it to
+   `$scratch_dir/backup/<target>` and keep the copy until verification
+   succeeds. On a failed apply or a failed verification, restore only the files
+   this run changed and leave `release` and `managedAssets` unchanged.
 
-   ```bash
-   npx skills add "$toolkit_remote/tree/$commit" --skill '*' --agent "${harness_1}" --agent "${harness_2}" --yes
-   ```
+   If the user declines a required configuration edit, or a legacy ref remains
+   in the resulting effective configuration, make no removal in step 6, restore
+   the OpenCode files this run changed, keep `release` and `managedAssets`
+   unchanged, write only `retained` records for retirements declined in this run,
+   and report the blocking paths. A declined optional model replacement keeps the
+   existing value and does not block the run; a declined required native profile
+   edit does block it.
+6. Remove retired assets only after step 5 applied the approved configuration
+   and the resulting effective configuration contains no active reference to a
+   retired asset or a provider this run removed. Treat an asset ID recorded in
+   `managedAssets` but absent from the selected manifest's `nativeAssets` as a
+   managed retirement. Remove only IDs that appear in the recorded
+   `managedAssets`; when `managedAssets` holds no retirement record, propose no
+   retirement.
 
-   Follow the one-command batch rule in [installation.md](installation.md)
-   step 5: repeat `--agent` once per uncovered harness, and append `--global`
-   only for global scope.
-3. Install every selected third-party skill from
-   `https://github.com/$source/tree/$entry_commit`, passing the manifest's
-   `name` as the skill name and every selected harness in one command. The
-   project-scope form is:
+   Resolve each target from the recorded `managedAssets` scope: project targets
+   are the recorded repository-relative paths, and global targets are the
+   recorded harness-logical paths. Compare the on-disk hash with the recorded
+   `releaseHash`. Route a mismatch or user modification through
+   [conflicts.md](conflicts.md) and require approval for that target. Use the
+   retired-managed-asset row for a retirement whose hash also mismatches. Never
+   remove a plugins directory as a whole, and leave a directory that becomes
+   empty in place.
 
-   ```bash
-   npx skills add "https://github.com/$source/tree/$entry_commit" --skill "$skill_name" --agent "${harness_1}" --agent "${harness_2}" --yes
-   ```
+   A target whose recorded file is absent is already absent. Do not copy it from
+   the selected release; drop its record only after verification succeeds.
 
-   Append `--global` only for global scope. Follow the one-command batch rule
-   in [installation.md](installation.md) step 6. The source, entry commit, and
-   named-skill fields are defined by [manifest-schema.md](manifest-schema.md).
-4. Reconcile each approved native asset and verify its hash as specified by
-   [installation.md](installation.md):
+   Remove each approved target with `git rm` when it is tracked and `rm`
+   otherwise. Drop the `managedAssets` record of every completed retirement,
+   including one whose target was already absent, and keep the record of every
+   retained target, so state never claims a deleted file.
 
-   ```bash
-   mkdir -p "$(dirname "$target")"
-   cp "$source_dir/$source" "$target"
-   test "$(bash scripts/hash-file.sh "$target")" = "$releaseHash"
-   ```
+   When one retired target imports another, treat those targets as one retirement
+   decision: remove them together or retain them together. A retained importer
+   blocks removal of its imported modules.
 
-5. Remove retired assets only after approval for that specific target. Preserve
-   retained assets and their warning data in the state format owned by
-   [state-file.md](state-file.md).
-6. Propose OpenCode model-profile changes separately from structural
-   configuration changes. Follow the merge and profile choices in
-   [installation.md](installation.md).
-7. Add only approved missing documentation guidance. Keep documentation
-   project-owned and follow its targeted-edit rules in
-   [installation.md](installation.md).
-8. Verify every category, the named CLI lock path using the non-manifest skill
-   check in [installation.md](installation.md) step 10, native hashes,
-   configuration, documentation, and retained outcomes. Write the new state
-   atomically only after all required operations succeed, following
+   Record each declined retirement in `retained` when the run reaches state
+   writing. Set `reason` to `retirement-declined`, or to
+   `retirement-declined-modified` when the target hash also mismatches its
+   recorded `releaseHash`, and set `observedSource` to the target string from
+   the recorded `managedAssets` entry. Persist a retained retirement without
+   claiming a removal.
+
+   A retained target is inert when the effective configuration contains no
+   active reference to it; an active retained target blocks final verification.
+7. [Apply approved missing documentation guidance](install-assets.md#apply-documentation-contributions).
+8. [Verify CLI-managed skills](install-assets.md#verify-cli-managed-skills),
+   native hashes, configuration, documentation, and retained outcomes. When
+   this workflow applies OpenCode changes,
+   [verify the profile](opencode-profile.md#verify-the-profile) and confirm the
+   effective configuration resolves with no active reference to a retired asset
+   or a provider this run removed. A reference that prevents those checks from
+   passing blocks the upgrade; do not advance `release` or `managedAssets`, and
+   write only the declined-retirement `retained` records before reporting the
+   blocking paths.
+
+   Record `configuration.opencodeModelProfile` as the selected profile, or as
+   `custom-retained` when any existing model or variant differs from it and is
+   retained. Record `configuration.contributions` with native key names and the
+   selected release `sourceHash`.
+
+   Otherwise, write the new state atomically by writing
+   `.agentic-coding.json.tmp` beside the state file and moving it over
+   `.agentic-coding.json`, only after all required operations succeed, following
    [state-file.md](state-file.md). Ask the user to review and commit the
    resulting state, lockfile, and project assets.
 
-Repair uses the installed immutable `release.ref`, `release.channel`, and
-`release.commit` unless the user also approves an upgrade. Reconfiguration
-changes only the chosen scope, harness, distribution, configuration, model, or
-documentation fields. Declining an available upgrade does not stop repair or
-reconfiguration.
+Reconfiguration changes only the chosen scope, harness, distribution,
+configuration, model, or documentation fields. It applies that profile's
+configuration assets from the selected release and writes no other category.
 
 ## Failure and retry at each operation
 

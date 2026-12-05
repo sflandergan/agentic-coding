@@ -22,20 +22,22 @@ release.
 
 ## Workflow routing
 
-- For **fresh setup** or **legacy adoption**, follow
-  [the first-installation workflow](references/installation.md). Legacy
-  candidates use [legacy adoption](references/legacy-adoption.md) before the
-  missing installation operations.
-- For a **managed upgrade**, **repair**, or **reconfiguration**, follow
-  [the upgrade workflow](references/upgrade.md).
+- For **fresh setup**, follow [first installation](references/installation.md).
+- For **legacy adoption**, follow [legacy adoption](references/legacy-adoption.md).
+- For a **managed installation**, follow
+  [managed workflow routing](references/modes.md#managed-installations).
 
 ## Reference index
 
 - [Bootstrap](references/bootstrap.md)
 - [Discovery](references/discovery.md)
 - [Installation](references/installation.md)
+- [Asset installation and verification](references/install-assets.md)
+- [OpenCode configuration profiles](references/opencode-profile.md)
 - [Legacy adoption](references/legacy-adoption.md)
 - [Modes](references/modes.md)
+- [Managed setup preparation](references/managed-preparation.md)
+- [Toolkit 4.0 migration](references/upgrade-to-4.md)
 - [Release handling](references/release.md)
 - [Upgrade, repair, and reconfiguration](references/upgrade.md)
 - [Conflict policies](references/conflicts.md)

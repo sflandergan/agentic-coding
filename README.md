@@ -92,6 +92,10 @@ new installations.
 
 ## OpenCode model profiles
 
+OpenCode targets require OpenCode V2. Setup runs `opencode --version` before
+writing OpenCode assets and stops the OpenCode change when the command is
+missing or reports V1. See the [V1 migration guide](https://opencode.ai/v2/docs/migrate-v1).
+
 Setup inspects the target environment and proposes model changes for explicit
 approval. It offers three named profiles:
 
@@ -99,32 +103,31 @@ approval. It offers three named profiles:
 |---|---|---|
 | `opencode-go` | Yes | Uses the bundled OpenCode-Go assignments below |
 | `opencode-go-openai` | No | Adds the deterministic OpenAI overlay to the bundled assignments |
-| `opencode-go-mistral` | No | Adds the Mistral overlay (GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash) for OpenCode V1; also approve the bundled Mistral 3rd-party compatibility plugin assets |
+| `opencode-go-mistral` | No | Adds the Mistral overlay (GLM 5.3 and DeepSeek V4.1 Flash) through OpenCode's built-in `mistral/*` provider |
 
 When existing model values are retained instead of selecting a profile,
 setup records `configuration.opencodeModelProfile: custom-retained`.
 
-The `opencode-go-mistral` profile adds the `mistral-3rd-party` provider block and
-moves the default model and the `build` agent onto
-`mistral-3rd-party/zai-glm-5-3` through the Mistral 3rd-party compatibility plugin, distributed
-as `plugin`-kind native assets; the other agent assignments stay at the base
-profile's values.
+The `opencode-go-mistral` profile uses `mistral/zai-glm-5-3` for the project
+default and `mistral/deepseek-v4-1-flash-1017` for the workflow agents, with the
+`low` and `max` variants shown in the table. Connect the built-in provider with
+`/connect` → **Mistral** or `MISTRAL_API_KEY`.
 
 ### Workflow Assignments
 
-| Agent | `opencode-go` | OpenAI overlay in `opencode-go-openai` |
-|---|---|---|
-| `build` (runs every workflow skill) | `opencode-go/glm-5.3-flash` | `openai/gpt-6.1-sol`, `medium` |
-| `explore` | `opencode-go/deepseek-v4.1-flash`, `low` | unchanged |
-| `implement-task` | `opencode-go/deepseek-v4.1-flash`, `max` | `openai/gpt-5.6-luna`, `xhigh` |
-| `ui-design-task` | `opencode-go/glm-5.3-flash` | `openai/gpt-6-luna`, `xhigh` |
-
-The top-level default model is Qwen 3.8 Flash, with DeepSeek V4.1 Flash as
-`small_model`. The OpenAI overlay changes only the agents shown in the
-table; none of the profiles configures a provider router.
+| Entry | `opencode-go` | OpenAI overlay in `opencode-go-openai` | Mistral overlay in `opencode-go-mistral` |
+|---|---|---|---|
+| Project default | `opencode-go/glm-5.3-flash` | Inherit | `mistral/zai-glm-5-3` |
+| `build` (runs every workflow skill) | `opencode-go/glm-5.3-flash` | `openai/gpt-6.1-sol#medium` | `mistral/deepseek-v4-1-flash-1017` |
+| `explore` | `opencode-go/deepseek-v4.1-flash#low` | Inherit | `mistral/deepseek-v4-1-flash-1017#low` |
+| `implement-task` | `opencode-go/deepseek-v4.1-flash#max` | `openai/gpt-6-luna#xhigh` | `mistral/deepseek-v4-1-flash-1017#max` |
+| `ui-design-task` | `opencode-go/glm-5.3-flash` | `openai/gpt-6-luna#xhigh` | `mistral/deepseek-v4-1-flash-1017` |
+| `title` | `opencode-go/deepseek-v4.1-flash` | Inherit | Inherit |
 
 The base `opencode.json` sets `default_agent` to `build`, disables `plan`, and
-assigns models to the agents.
+defines the worker modes. The OpenAI overlay changes only `build`,
+`implement-task`, and `ui-design-task`; the Mistral overlay changes only the
+project default and the four agent models shown.
 
 ## Installed Assets
 
@@ -170,13 +173,6 @@ Setup-managed native agents use `.opencode/agents/*.md`,
 `.claude/agents/*.md`, and `.codex/agents/*.toml` in project scope. Global
 agents use the harness-logical `agent/` or `agents/` targets under the selected
 harness home; the state file does not store absolute home paths.
-
-OpenCode's Mistral 3rd-party compatibility plugin ships as `plugin`-kind native assets
-installed to `.opencode/plugins/` (global: the OpenCode `plugins/` directory):
-`mistral-3rd-party.ts`, `mistral-3rd-party/compatibility.ts`, and `mistral-3rd-party/README.md`.
-The plugin's tests stay in this repository. Selecting the
-`opencode-go-mistral` profile should be paired with approving these three
-assets.
 
 ### Project templates and docs
 
@@ -257,27 +253,27 @@ Under `docs/agents/` — per-agent loading contracts:
 `setup` is an interactive, reversible workflow. It begins with repository
 discovery and release selection, resolves the selected ref and channel once to
 an immutable commit, and then routes to the workflow for the repository's
-state. Fresh setup and legacy adoption use the installation route; managed
-repositories use the upgrade, repair, or reconfiguration route. Each route
-shows findings, requests approval before writes, preserves unrelated project
-content, and verifies the resulting assets and state.
+state. Each workflow shows findings, requests approval before writes,
+preserves unrelated project content, and verifies the resulting assets and
+state.
 
 ### Modes and lifecycle
 
 The same `setup` entry point determines the mode from repository evidence:
 
-- **Fresh setup:** neither a usable `.agentic-coding.json` nor recognizable
-  toolkit content exists. Discovery and a complete scoped proposal come first;
-  a dirty tree requires approval before setup continues.
-- **Legacy adoption:** recognizable skills, agents, role documents, or
-  configuration exist without usable state. Setup classifies each candidate as
-  exact, modified, or unproven against the selected release source or hash,
-  presents the mapping, and obtains approval before adoption. An existing
-  Vercel lockfile is not required.
+- **Fresh setup:** the repository has no `.agentic-coding.json` or prior
+  toolkit content beyond the `setup` bootstrap. Discovery and a complete
+  scoped proposal come first. A dirty tree requires approval before setup
+  continues.
+- **Legacy adoption:** the repository contains recognizable toolkit content
+  and has no state file. Setup classifies each candidate as exact, modified,
+  or unproven against the selected release source or hash, presents the
+  mapping, and obtains approval before adoption. An existing Vercel lockfile
+  is optional.
 - **Managed installation:** a valid `.agentic-coding.json` identifies an
   existing installation. Setup checks for a newer stable release or an
   explicitly selected preview, then offers upgrade, repair, or
-  reconfiguration.
+  reconfiguration. An invalid state file must be resolved before reconciliation.
 
 Stable and preview channels never switch silently, and the installed immutable
 commit remains recorded in state. Upgrades reconcile the complete inventory
@@ -492,19 +488,18 @@ This repo maintains its own markdown templates and bash scripts with a small age
 
 ### Agents
 
-This repo uses OpenCode's `build` agent (the `default_agent`) with the skills below; it has no
+This repo uses OpenCode V2's `build` agent (the `default_agent`) with the skills below; it has no
 primary workflow agents. `opencode.json` carries the `build` permissions, the `explore` and
-`implement-task` worker settings, and the Mistral 3rd-party provider (GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash).
+`implement-task` worker settings, and built-in `mistral/*` model selections
+(GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash).
 
 | Agent | Runtime | Purpose |
 |---|---|---|
 | `build` | OpenCode | Loads the `agent-*` skills, edits, commits, and publishes through `scripts/publish-branch.sh` |
 | `explore` | OpenCode (`opencode.json`, `.opencode/prompts/explore.md`), Claude Code (`.claude/agents/explore.md`) | Read-only repository investigator |
-| `implement-task` | OpenCode (`.opencode/agents/implement-task.md`, hidden), Claude Code (`.claude/agents/implement-task.md`) | Worker for exactly one task — verifies, commits, reports |
+| `implement-task` | OpenCode (`.opencode/agents/implement-task.md`), Claude Code (`.claude/agents/implement-task.md`) | Worker for exactly one task — verifies, commits, reports |
 
 Claude Code permissions live in `.claude/settings.json`; keep them aligned with `opencode.json` by hand.
-`.opencode/plugins/mistral-3rd-party.ts` adapts Mistral-hosted GLM 5.3, GLM 5.3 Flash, and DeepSeek V4.1 Flash to OpenCode V1; see
-`.opencode/plugins/mistral-3rd-party/README.md` for setup and tests.
 
 ### Skills
 

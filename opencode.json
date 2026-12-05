@@ -1,545 +1,2098 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "agent": {
+  "agents": {
     "plan": {
-      "disable": true
+      "disabled": true
     },
     "build": {
-      "model": "mistral-3rd-party/zai-glm-5-3-flash",
-      "permission": {
-        "edit": "allow",
-        "question": "allow",
-        "task": {
-          "*": "deny",
-          "explore": "allow",
-          "implement-task": "allow"
+      "model": "mistral/zai-glm-5-3-flash",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "allow"
         },
-        "bash": {
-          "true": "allow",
-          ":": "allow",
-          "read *": "allow",
-          "exit *": "allow",
-          "pwd": "allow",
-          "test *": "allow",
-          "set -e": "allow",
-          "set +e": "allow",
-
-          "gh pr list *": "allow",
-          "gh pr view *": "allow",
-          "gh pr checks *": "allow",
-          "gh run view *": "allow",
-          "gh run list *": "allow",
-          "gh issue view *": "allow",
-          "gh issue list *": "allow",
-          "gh search issues *": "allow",
-          "gh repo view *": "allow",
-
-          "git add *": "allow",
-          "git branch *": "allow",
-          "git checkout *": "allow",
-          "git check-ignore *": "allow",
-          "git commit *": "allow",
-          "git diff *": "allow",
-          "git fetch *": "allow",
-          "git grep *": "allow",
-          "git log *": "allow",
-          "git ls-files *": "allow",
-          "git ls-tree *": "allow",
-          "git ls-remote *": "allow",
-          "git merge-base *": "allow",
-          "git mv *": "allow",
-          "git rev-parse *": "allow",
-          "git rm *": "allow",
-          "git rebase *": "allow",
-          "GIT_EDITOR=true git rebase *": "allow",
-          "git reset --soft *": "allow",
-          "git reset --mixed *": "allow",
-          "git pull *": "allow",
-          "git remote -v": "allow",
-          "git remote get-url *": "allow",
-          "git remote show *": "allow",
-          "git show *": "allow",
-          "git status *": "allow",
-          "git worktree *": "allow",
-          "git update-ref refs/remotes/origin/main *": "allow",
-
-          "bash scripts/publish-branch.sh": "allow",
-          "bash scripts/publish-branch.sh *": "allow",
-          "scripts/publish-branch.sh": "allow",
-          "scripts/publish-branch.sh *": "allow",
-          "bash .agents/skills/finish/scripts/publish-and-ready.sh": "allow",
-          "bash .agents/skills/finish/scripts/ensure-fresh.sh": "allow",
-          "bash .agents/skills/finish/scripts/ensure-fresh.sh *": "allow",
-          "bash .agents/skills/git-publish/scripts/publish-branch.sh *": "allow",
-          "bash .agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh *": "allow",
-          "bash \".agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh\" *": "allow",
-          "bash .agents/skills/github-pr-comments/scripts/reply-to-pr-comment.sh *": "allow",
-          "bash \".agents/skills/github-pr-comments/scripts/reply-to-pr-comment.sh\" *": "allow",
-
-          "shellcheck *": "allow",
-          "bash -n *": "allow",
-          "codespell *": "allow",
-          "bats *": "allow",
-          "bash scripts/init.sh *": "allow",
-          "bash scripts/copy.sh *": "allow",
-          "bash scripts/validate-release.sh *": "allow",
-          "bash scripts/test-installer.sh *": "allow",
-          "ln -s ../../.agents/skills/*": "allow",
-
-          "cat *": "allow",
-          "diff *": "allow",
-          "find *": "allow",
-          "grep *": "allow",
-          "head *": "allow",
-          "ls *": "allow",
-          "rg *": "allow",
-          "sed *": "allow",
-          "sort *": "allow",
-          "tail *": "allow",
-          "wc *": "allow",
-          "jq *": "allow",
-          "file *": "allow",
-          "stat *": "allow",
-          "tr *": "allow",
-          "cut *": "allow",
-          "uniq *": "allow",
-          "paste *": "allow",
-          "echo *": "allow",
-          "which *": "allow",
-          "command -v *": "allow",
-          "fold *": "allow",
-          "comm *": "allow",
-          "cmp *": "allow",
-          "seq *": "allow",
-          "nl *": "allow",
-          "dirname *": "allow",
-          "readlink *": "allow",
-          "mktemp": "allow",
-          "printf *": "allow",
-          "date *": "allow",
-          "sleep *": "allow",
-          "xargs rg *": "allow",
-          "lsof *": "allow",
-          "ps *": "allow",
-
-          "mkdir plans/*": "allow",
-          "mkdir -p plans/*": "allow",
-          "mkdir \"plans/*\"": "allow",
-          "mkdir -p \"plans/*\"": "allow",
-          "mkdir .temp/*": "allow",
-          "mkdir -p .temp/*": "allow",
-          "mkdir \".temp/*\"": "allow",
-          "mkdir -p \".temp/*\"": "allow",
-          "rm -rf .temp/*": "allow",
-          "rm -rf .temp": "allow",
-          "rm -rf plans/*": "allow",
-          "rmdir plans/*": "allow",
-
-          "node --version": "allow",
-          "bun --version": "allow",
-          "opencode --version": "allow",
-
-          "paseo inspect *": "allow",
-          "paseo logs *": "allow",
-          "paseo ls *": "allow",
-          "paseo wait *": "allow",
-
-          "curl * -L *": "ask",
-          "curl * --location*": "ask",
-          "curl * -d *": "ask",
-          "curl * --data *": "ask",
-          "curl * -F *": "ask",
-          "curl * --form *": "ask",
-          "curl * -T *": "ask",
-          "curl * --upload-file *": "ask",
-          "curl * -X POST *": "ask",
-          "curl * -X PUT *": "ask",
-          "curl * -X PATCH *": "ask",
-          "curl * -X DELETE *": "ask",
-          "curl * -o *": "ask",
-          "curl * --output *": "ask",
-          "git reset --hard *": "ask",
-          "npx skills *": "ask",
-
-          "rm *..*": "deny",
-          "sed -i *": "deny",
-          "sed *-i*": "deny",
-          "python3 *": "deny",
-          "python *": "deny",
-          "ruby *": "deny",
-          "php *": "deny",
-          "perl *": "deny",
-          "deno *": "deny",
-          "* node -e *": "deny",
-          "* node --eval *": "deny",
-          "* node -p *": "deny",
-          "* node --print *": "deny",
-          "* bun -e *": "deny",
-          "*rg *--pre*": "deny",
-          "*rg *--hostname-bin*": "deny",
-          "sort *-o*": "deny",
-          "gh pr create *": "deny",
-          "gh pr ready *": "deny",
-          "git branch -d *": "deny",
-          "git branch -D *": "deny",
-          "git push*": "deny",
-          "git worktree remove *": "deny",
-          "git diff *--ext-diff*": "deny",
-          "git diff *--textconv*": "deny",
-          "git diff *--output *": "deny",
-          "git diff *--output=*": "deny",
-          "git log *--ext-diff*": "deny",
-          "git log *--textconv*": "deny",
-          "git log *--output *": "deny",
-          "git log *--output=*": "deny",
-          "git show *--ext-diff*": "deny",
-          "git show *--textconv*": "deny",
-          "git show *--output *": "deny",
-          "git show *--output=*": "deny",
-          "gh issue list * --web*": "deny",
-          "gh search issues * --web*": "deny",
-
-          "*<*": "deny",
-          "*>*/Applications/*": "deny",
-          "*>*/bin/*": "deny",
-          "*>*/cores/*": "deny",
-          "*>*/etc/*": "deny",
-          "*>*/home/*": "deny",
-          "*>*/Library/*": "deny",
-          "*>*/opt/*": "deny",
-          "*>*/private/*": "deny",
-          "*>*/sbin/*": "deny",
-          "*>*/System/*": "deny",
-          "*>*/Users/*": "deny",
-          "*>*/usr/*": "deny",
-          "*>*/var/*": "deny",
-          "*>*/Volumes/*": "deny",
-          "*>*/dev/a*": "deny",
-          "*>*/dev/b*": "deny",
-          "*>*/dev/c*": "deny",
-          "*>*/dev/d*": "deny",
-          "*>*/dev/e*": "deny",
-          "*>*/dev/f*": "deny",
-          "*>*/dev/g*": "deny",
-          "*>*/dev/h*": "deny",
-          "*>*/dev/i*": "deny",
-          "*>*/dev/j*": "deny",
-          "*>*/dev/k*": "deny",
-          "*>*/dev/l*": "deny",
-          "*>*/dev/m*": "deny",
-          "*>*/dev/o*": "deny",
-          "*>*/dev/p*": "deny",
-          "*>*/dev/q*": "deny",
-          "*>*/dev/r*": "deny",
-          "*>*/dev/s*": "deny",
-          "*>*/dev/t*": "deny",
-          "*>*/dev/u*": "deny",
-          "*>*/dev/v*": "deny",
-          "*>*/dev/w*": "deny",
-          "*>*/dev/x*": "deny",
-          "*>*/dev/y*": "deny",
-          "*>*/dev/z*": "deny",
-          "*>*/dev/nfsclnt*": "deny",
-          "*>*..*": "deny",
-          "*>*~/*": "deny",
-          "*>*$*": "deny",
-          "*>*`*": "deny"
+        {
+          "action": "question",
+          "resource": "*",
+          "effect": "allow"
         },
-        "external_directory": {
-          "/Users/sflandergan/.paseo/uploads/*": "allow"
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "explore",
+          "effect": "allow"
+        },
+        {
+          "action": "subagent",
+          "resource": "implement-task",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "true",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": ":",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "read *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "exit *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "pwd",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "test *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "set -e",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "set +e",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "gh pr list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "gh pr view *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "gh pr checks *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "gh run view *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "gh run list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "gh issue view *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "gh issue list *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "gh search issues *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "gh repo view *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git add *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git checkout *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git check-ignore *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git commit *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git fetch *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git ls-files *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git ls-tree *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git ls-remote *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git merge-base *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git mv *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rm *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rebase *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "GIT_EDITOR=true git rebase *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git reset --soft *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git reset --mixed *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git pull *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote get-url *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git worktree *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git update-ref refs/remotes/origin/main *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash scripts/publish-branch.sh",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash scripts/publish-branch.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "scripts/publish-branch.sh",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "scripts/publish-branch.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash .agents/skills/finish/scripts/publish-and-ready.sh",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash .agents/skills/finish/scripts/ensure-fresh.sh",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash .agents/skills/finish/scripts/ensure-fresh.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash .agents/skills/git-publish/scripts/publish-branch.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash .agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash \".agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh\" *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash .agents/skills/github-pr-comments/scripts/reply-to-pr-comment.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash \".agents/skills/github-pr-comments/scripts/reply-to-pr-comment.sh\" *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "shellcheck *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash -n *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "codespell *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bats *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash scripts/init.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash scripts/copy.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash scripts/validate-release.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash scripts/test-installer.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ln -s ../../.agents/skills/*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "find *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "sed *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "sort *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "wc *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "jq *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "file *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "stat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tr *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cut *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "uniq *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "paste *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "echo *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "which *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "command -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "fold *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "comm *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cmp *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "seq *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "nl *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "dirname *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "readlink *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mktemp",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "printf *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "date *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "sleep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "xargs rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "lsof *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ps *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mkdir plans/*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mkdir -p plans/*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mkdir \"plans/*\"",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mkdir -p \"plans/*\"",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mkdir .temp/*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mkdir -p .temp/*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mkdir \".temp/*\"",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "mkdir -p \".temp/*\"",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rm -rf .temp/*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rm -rf .temp",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rm -rf plans/*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rmdir plans/*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "node --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bun --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "opencode --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "paseo inspect *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "paseo logs *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "paseo ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "paseo wait *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * -L *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * --location*",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * -d *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * --data *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * -F *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * --form *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * -T *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * --upload-file *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * -X POST *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * -X PUT *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * -X PATCH *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * -X DELETE *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * -o *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "curl * --output *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "git reset --hard *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "npx skills *",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "rm -- .temp/*",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rm -- \".temp/*\"",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rm -- *..*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "rm -- .temp/* /*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "rm -- \".temp/*\" /*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "rm *..*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "sed -i *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "sed *-i*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "python3 *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "python *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "ruby *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "php *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "perl *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "deno *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "* node -e *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "* node --eval *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "* node -p *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "* node --print *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "* bun -e *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*rg *--pre*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*rg *--hostname-bin*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "sort *-o*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "gh pr create *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "gh pr ready *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -d *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch -D *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git push*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git worktree remove *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--ext-diff*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--textconv*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output=*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *--ext-diff*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *--textconv*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *--output *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *--output=*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *--ext-diff*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *--textconv*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *--output *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *--output=*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "gh issue list * --web*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "gh search issues * --web*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*<*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/Applications/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/bin/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/cores/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/etc/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/home/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/Library/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/opt/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/private/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/sbin/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/System/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/Users/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/usr/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/var/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/Volumes/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/a*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/b*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/c*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/d*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/e*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/f*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/g*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/h*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/i*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/j*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/k*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/l*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/m*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/o*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/p*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/q*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/r*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/s*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/t*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/u*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/v*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/w*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/x*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/y*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/z*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/nfsclnt*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*..*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*~/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*$*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*`*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/Users/sflandergan/.paseo/uploads/*",
+          "effect": "allow"
         }
-      }
+      ]
     },
     "explore": {
-      "model": "mistral-3rd-party/deepseek-v4-1-flash-1017",
-      "variant": "low",
-      "prompt": "{file:./.opencode/prompts/explore.md}",
-      "permission": {
-        "edit": {
-          "*": "deny"
+      "model": "mistral/deepseek-v4-1-flash-1017#low",
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
         },
-        "webfetch": "ask",
-        "websearch": "ask",
-        "task": {
-          "*": "deny"
+        {
+          "action": "webfetch",
+          "resource": "*",
+          "effect": "ask"
         },
-        "skill": {
-          "*": "deny",
-          "github-pr-comments": "allow"
+        {
+          "action": "websearch",
+          "resource": "*",
+          "effect": "ask"
         },
-        "bash": {
-          "*": "deny",
-          "ls": "allow",
-          "ls *": "allow",
-          "cat": "allow",
-          "cat *": "allow",
-          "head": "allow",
-          "head *": "allow",
-          "tail": "allow",
-          "tail *": "allow",
-          "find": "allow",
-          "find *": "allow",
-          "grep": "allow",
-          "grep *": "allow",
-          "rg": "allow",
-          "rg *": "allow",
-          "diff": "allow",
-          "diff *": "allow",
-          "echo": "allow",
-          "echo *": "allow",
-          "readlink": "allow",
-          "readlink *": "allow",
-          "wc": "allow",
-          "wc *": "allow",
-
-          "bun --version": "allow",
-          "opencode --version": "allow",
-
-          "git status": "allow",
-          "git status *": "allow",
-          "git diff": "allow",
-          "git diff *": "allow",
-          "git log": "allow",
-          "git log *": "allow",
-          "git show": "allow",
-          "git show *": "allow",
-          "git grep": "allow",
-          "git grep *": "allow",
-          "git ls-files": "allow",
-          "git ls-files *": "allow",
-          "git ls-tree": "allow",
-          "git ls-tree *": "allow",
-          "git rev-parse": "allow",
-          "git rev-parse *": "allow",
-          "git merge-base": "allow",
-          "git merge-base *": "allow",
-          "git remote -v": "allow",
-          "git remote -v *": "allow",
-
-          "bash .agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh": "allow",
-          "bash .agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh *": "allow",
-          "bash \".agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh\"": "allow",
-          "bash \".agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh\" *": "allow",
-
-          "*>*": "ask",
-
-          "ls * 2>&1": "allow",
-          "ls *2>/dev/null": "allow",
-          "ls *2>&1 > /dev/null": "allow",
-          "ls *2>&1 >/dev/null": "allow",
-          "ls *>/dev/null 2>&1": "allow",
-          "wc * 2>&1": "allow",
-          "cat *2>/dev/null": "allow",
-          "find *2>/dev/null": "allow",
-          "grep *2>/dev/null": "allow",
-          "rg *2>/dev/null": "allow",
-          "head *2>/dev/null": "allow",
-          "file *2>/dev/null": "allow",
-          "readlink *2>/dev/null": "allow",
-
-          "git diff *2>/dev/null": "allow",
-          "git diff * 2>&1": "allow",
-          "git log *2>/dev/null": "allow",
-          "git show *2>/dev/null": "allow",
-          "git ls-files *2>/dev/null": "allow",
-          "git ls-tree *2>/dev/null": "allow",
-          "git merge-base *2>/dev/null": "allow",
-          "git branch --show-current 2>/dev/null": "allow",
-          "git status *2>/dev/null": "allow",
-
-          "bun --version 2>/dev/null": "allow",
-          "opencode --version 2>/dev/null": "allow",
-
-          "find *-delete*": "deny",
-          "find *-exec*": "deny",
-          "find *-ok*": "deny",
-          "find *-fprint*": "deny",
-          "find *-fprintf*": "deny",
-          "find *-fls*": "deny",
-
-          "rg *--pre *": "deny",
-          "rg *--pre=*": "deny",
-          "rg *--hostname-bin *": "deny",
-          "rg *--hostname-bin=*": "deny",
-
-          "git diff *--ext-diff*": "deny",
-          "git diff *--textconv*": "deny",
-          "git diff *--output *": "deny",
-          "git diff *--output=*": "deny",
-          "git log *--ext-diff*": "deny",
-          "git log *--textconv*": "deny",
-          "git log *--output *": "deny",
-          "git log *--output=*": "deny",
-          "git show *--ext-diff*": "deny",
-          "git show *--textconv*": "deny",
-          "git show *--output *": "deny",
-          "git show *--output=*": "deny",
-          "git grep *--open-files-in-pager*": "deny",
-          "git grep *--textconv*": "deny",
-          "git grep *-O *": "deny",
-          "git grep *-O=*": "deny",
-          "git remote -v >*": "deny",
-
-          "node *": "deny",
-
-          "ls *>*>*": "deny",
-          "*<*": "deny",
-          "*>*/Applications/*": "deny",
-          "*>*/bin/*": "deny",
-          "*>*/cores/*": "deny",
-          "*>*/etc/*": "deny",
-          "*>*/home/*": "deny",
-          "*>*/Library/*": "deny",
-          "*>*/opt/*": "deny",
-          "*>*/private/*": "deny",
-          "*>*/sbin/*": "deny",
-          "*>*/System/*": "deny",
-          "*>*/Users/*": "deny",
-          "*>*/usr/*": "deny",
-          "*>*/var/*": "deny",
-          "*>*/Volumes/*": "deny",
-          "*>*/dev/a*": "deny",
-          "*>*/dev/b*": "deny",
-          "*>*/dev/c*": "deny",
-          "*>*/dev/d*": "deny",
-          "*>*/dev/e*": "deny",
-          "*>*/dev/f*": "deny",
-          "*>*/dev/g*": "deny",
-          "*>*/dev/h*": "deny",
-          "*>*/dev/i*": "deny",
-          "*>*/dev/j*": "deny",
-          "*>*/dev/k*": "deny",
-          "*>*/dev/l*": "deny",
-          "*>*/dev/m*": "deny",
-          "*>*/dev/o*": "deny",
-          "*>*/dev/p*": "deny",
-          "*>*/dev/q*": "deny",
-          "*>*/dev/r*": "deny",
-          "*>*/dev/s*": "deny",
-          "*>*/dev/t*": "deny",
-          "*>*/dev/u*": "deny",
-          "*>*/dev/v*": "deny",
-          "*>*/dev/w*": "deny",
-          "*>*/dev/x*": "deny",
-          "*>*/dev/y*": "deny",
-          "*>*/dev/z*": "deny",
-          "*>*/dev/nfsclnt*": "deny",
-          "*>*..*": "deny",
-          "*>*~/*": "deny",
-          "*>*$*": "deny",
-          "*>*`*": "deny"
+        {
+          "action": "subagent",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "skill",
+          "resource": "github-pr-comments",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "ls",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "tail *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "find",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "find *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "diff",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "echo",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "echo *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "readlink",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "readlink *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "wc",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "wc *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bun --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "opencode --version",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git status",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git status *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git grep",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git grep *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git ls-files",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git ls-files *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git ls-tree",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git ls-tree *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git rev-parse *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git merge-base",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git merge-base *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash .agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash .agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash \".agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh\"",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bash \".agents/skills/github-pr-comments/scripts/fetch-pr-comments.sh\" *",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*",
+          "effect": "ask"
+        },
+        {
+          "action": "shell",
+          "resource": "ls * 2>&1",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *2>&1 > /dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *2>&1 >/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *>/dev/null 2>&1",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "wc * 2>&1",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "cat *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "find *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "grep *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "head *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "file *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "readlink *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff * 2>&1",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git ls-files *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git ls-tree *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git merge-base *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git branch --show-current 2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "git status *2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "bun --version 2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "opencode --version 2>/dev/null",
+          "effect": "allow"
+        },
+        {
+          "action": "shell",
+          "resource": "find *-delete*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "find *-exec*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "find *-ok*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "find *-fprint*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "find *-fprintf*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "find *-fls*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *--pre *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *--pre=*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *--hostname-bin *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "rg *--hostname-bin=*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--ext-diff*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--textconv*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git diff *--output=*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *--ext-diff*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *--textconv*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *--output *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git log *--output=*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *--ext-diff*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *--textconv*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *--output *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git show *--output=*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git grep *--open-files-in-pager*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git grep *--textconv*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git grep *-O *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git grep *-O=*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "git remote -v >*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "node *",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "ls *>*>*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*<*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/Applications/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/bin/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/cores/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/etc/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/home/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/Library/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/opt/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/private/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/sbin/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/System/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/Users/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/usr/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/var/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/Volumes/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/a*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/b*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/c*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/d*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/e*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/f*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/g*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/h*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/i*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/j*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/k*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/l*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/m*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/o*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/p*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/q*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/r*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/s*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/t*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/u*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/v*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/w*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/x*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/y*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/z*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*/dev/nfsclnt*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*..*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*~/*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*$*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*>*`*",
+          "effect": "deny"
         }
-      }
+      ],
+      "system": "{file:./.opencode/prompts/explore.md}"
     },
     "implement-task": {
       "mode": "subagent",
-      "model": "mistral-3rd-party/deepseek-v4-1-flash-1017",
-      "variant": "max"
+      "model": "mistral/deepseek-v4-1-flash-1017#max"
+    },
+    "title": {
+      "model": "mistral/deepseek-v4-1-flash-1017"
     }
   },
   "default_agent": "build",
-  "permission": {
-    "bash": {
-      "*": "ask",
-
-      "mkdir .temp": "allow",
-      "mkdir .temp/*": "allow",
-      "mkdir -p .temp": "allow",
-      "mkdir -p .temp/*": "allow",
-
-      "*>*": "ask",
-      "*<*": "ask",
-
-      "bun -e *": "deny",
-      "deno eval *": "deny",
-      "node -e *": "deny",
-      "node --eval *": "deny",
-      "node -p *": "deny",
-      "node --print *": "deny",
-      "perl -e *": "deny",
-      "php -r *": "deny",
-      "python -c *": "deny",
-      "python3 -c *": "deny",
-      "ruby -e *": "deny"
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
     },
-    "edit": {
-      "*": "deny"
+    {
+      "action": "shell",
+      "resource": "mkdir .temp",
+      "effect": "allow"
     },
-    "grep": "allow",
-    "glob": "allow",
-    "read": {
-      "*": "allow"
+    {
+      "action": "shell",
+      "resource": "mkdir .temp/*",
+      "effect": "allow"
     },
-    "webfetch": "ask",
-    "websearch": "ask",
-    "external_directory": {
-      "~/.local/share/opencode/tool-output/**": "allow",
-      "~/.claude/skills/**": "allow",
-      "~/.agents/skills/**": "allow",
-      "~/.config/opencode/skills/**": "allow",
-      "/var/**": "deny"
+    {
+      "action": "shell",
+      "resource": "mkdir -p .temp",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "mkdir -p .temp/*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*>*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "*<*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "bun -e *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "deno eval *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "node -e *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "node --eval *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "node -p *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "node --print *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "perl -e *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "php -r *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "python -c *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "python3 -c *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "ruby -e *",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "glob",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.local/share/opencode/tool-output/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.claude/skills/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.agents/skills/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "~/.config/opencode/skills/**",
+      "effect": "allow"
+    },
+    {
+      "action": "external_directory",
+      "resource": "/var/**",
+      "effect": "deny"
     }
+  ],
+  "experimental": {
+    "todo": true
   },
-  "provider": {
-    "mistral-3rd-party": {
-      "name": "Mistral 3rd-party (V1 compatibility)",
-      "npm": "@ai-sdk/openai-compatible",
-      "env": ["MISTRAL_API_KEY"],
-      "options": {
-        "baseURL": "https://api.mistral.ai/v1"
-      },
-      "models": {
-        "zai-glm-5-3": {
-          "name": "GLM 5.3 (Mistral)",
-          "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "temperature": true,
-          "tool_call": true,
-          "attachment": false,
-          "limit": { "context": 1000000, "output": 131072 },
-          "modalities": { "input": ["text"], "output": ["text"] },
-          "cost": { "input": 1.4, "output": 4.4, "cache_read": 0.14 },
-          "variants": {
-            "low": { "reasoningEffort": "low" },
-            "high": { "reasoningEffort": "high" },
-            "max": { "reasoningEffort": "max" }
-          }
-        },
-        "zai-glm-5-3-flash": {
-          "name": "GLM 5.3 Flash (Mistral)",
-          "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "temperature": true,
-          "tool_call": true,
-          "attachment": false,
-          "limit": { "context": 1048576, "output": 131072 },
-          "modalities": { "input": ["text"], "output": ["text"] },
-          "cost": { "input": 0.15, "output": 0.5, "cache_read": 0.03 },
-          "variants": {
-            "low": { "reasoningEffort": "low" },
-            "high": { "reasoningEffort": "high" },
-            "max": { "reasoningEffort": "max" }
-          }
-        },
-        "deepseek-v4-1-flash-1017": {
-          "name": "DeepSeek V4.1 Flash (Mistral)",
-          "reasoning": true,
-          "interleaved": { "field": "reasoning_content" },
-          "temperature": true,
-          "tool_call": true,
-          "attachment": true,
-          "limit": { "context": 1048576, "output": 128000 },
-          "modalities": { "input": ["text", "image"], "output": ["text"] },
-          "cost": { "input": 0.3, "output": 1.2, "cache_read": 0.007 },
-          "variants": {
-            "low": { "reasoningEffort": "low" },
-            "high": { "reasoningEffort": "high" },
-            "max": { "reasoningEffort": "max" }
-          }
-        }
-      }
-    }
-  },
-  "model": "mistral-3rd-party/zai-glm-5-3",
-  "small_model": "mistral-3rd-party/deepseek-v4-1-flash-1017"
+  "model": "mistral/zai-glm-5-3"
 }

@@ -1,7 +1,6 @@
 ---
 description: Read-only repository investigator for focused codebase questions. Returns concise findings with file paths and line evidence.
 mode: subagent
-temperature: 0.1
 ---
 
 # Explore Agent
