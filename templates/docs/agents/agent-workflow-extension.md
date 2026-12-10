@@ -22,7 +22,7 @@ idea → brainstorm → [optional ui-design] → planner → implement → revie
 - **`ui-design`** — Optional. When presentation or visual structure decisions are needed, generates HTML/CSS mockups and design tokens before planning starts.
 - **`planner`** — Breaks the spec into ordered, verifiable tasks in a plan file.
 - **`implement`** — Dispatches `implement-task` workers per plan task. Each worker edits assigned files, runs verification, and commits.
-- **`review`** — `review-plan` validates plans; `review-code` reviews diffs/PRs and produces fix-plan hand-off docs.
+- **`review`** — `review-plan` validates plans; `review-code` reports findings from diffs/PRs, asks for operator decisions, and writes a local fix round only on request and scope approval.
 - **`finish`** — Writes feature docs, reconciles ADRs/glossary, publishes change requests.
 
 Human checkpoints (spec review, plan review, code comments) sit between the automated steps.
@@ -30,7 +30,8 @@ Human checkpoints (spec review, plan review, code comments) sit between the auto
 ## GitHub PR comment workflow boundary
 
 - The `github-pr-comments` skill owns reading PR comments, classifying comment target types, obtaining exact IDs, and posting approved replies through project scripts.
-- Review agents own deciding what the comments mean, validating technical claims, combining them with independent review findings, suggesting fixes, and requesting approval before edits or replies.
+- Review agents own interpreting comments, validating technical claims, combining them with independent findings, and suggesting fixes. `review-plan` requests approval before edits or replies.
+- `review-code` reads and validates comments against the code under review; replies are a separate operation that it does not draft or post.
 
 ## Draft-First GitHub Pull-Request Publication
 
@@ -55,7 +56,7 @@ Seven skills are marked `user-invocable: false` and are never invoked directly:
 | Skill | Visibility | Dispatched By |
 |---|---|---|
 | `feature-documentation` | Hidden support | `finish` |
-| `git-publish` | Hidden support | `implement`, `finish`, `review-plan`, `review-code` |
+| `git-publish` | Hidden support | `implement`, `finish`, `review-plan` |
 | `github-pr-comments` | Hidden support | `review-plan`, `review-code` |
 | `implement-task` | Hidden worker | `implement` controller |
 | `ui-design-task` | Hidden worker | `ui-design` controller |

@@ -352,7 +352,7 @@ idea → brainstorm → [optional ui-design] → planner → implement → revie
 | 8 | **Review plan** — final plan review before implementation begins. | `/review-plan` in OpenCode (`build` agent) or Claude Code. |
 | 9 | **Implement task-by-task** — dispatch one worker per plan task, verify, and commit. | `/implement` (controller skill) which dispatches `implement-task` workers. |
 | 10 | **Human comments code** — review the diff and leave inline comments or GitHub review notes. | Human checkpoint (no agent invocation). |
-| 11 | **Review code** — analyze review feedback and determine required changes. | `/review-code` in OpenCode (`build` agent) or Claude Code. |
+| 11 | **Review code** — report evidence-backed findings and batch questions for the operator; write a local fix plan only on request and scope approval. | `/review-code` in OpenCode (`build` agent) or Claude Code. |
 | 12 | **Finish** — write summary and feature documentation, reconcile durable docs (ADRs, context maps, etc.). | `/finish` in OpenCode (`build` agent) or Claude Code. |
 
 ### Draft-First GitHub Pull-Request Publication
