@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "release": {
-    "ref": "v4.0.0",
+    "ref": "v4.1.0",
     "channel": "stable"
   },
   "skills": {
