@@ -24,4 +24,4 @@ This repository is organized into bounded contexts that each own a slice of the 
 
 ## Architectural Decisions
 
-See `docs/adr/` for recorded decisions that affect context boundaries and integration patterns.
+See `docs/adr/index.md` for the catalogue of decisions that affect context boundaries and integration patterns; open the listed ADRs as relevant.

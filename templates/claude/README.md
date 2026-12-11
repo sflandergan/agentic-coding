@@ -27,7 +27,7 @@ of the user-facing skill list and are loaded by agents on demand.
 | `/idea` | Rough prompt → structured feature pitch |
 | `/implement` | Controller that dispatches `@implement-task` workers per plan task |
 | `/planner` | Spec → task-by-task `plan.md` (offers grilling only when new domain language or non-trivial decisions appear) |
-| `/review-code` | Review a diff/PR → fix-plan hand-off doc |
+| `/review-code` | Review a diff/PR → findings and operator decisions; local fix-plan handoff only on request and scope approval |
 | `/review-plan` | Review + finalize the implementation plan |
 | `/ui-design` | Presentation design → HTML/CSS mockups, design tokens; dispatches `@ui-design-task` workers |
 | `/grill-with-docs` | Domain grilling against DDD docs (loaded on demand by others) |
@@ -69,7 +69,7 @@ These shared skills are installed for Claude Code by setup:
 - `idea` — used by `/idea`
 - `feature-documentation` — used by `/finish`
 - `verification-before-completion` — used by `/implement`, `/finish`
-- `git-publish` — used by `/implement`, `/finish`, `/review-plan`, `/review-code` (via publish-branch.sh)
+- `git-publish` — used by `/implement`, `/finish`, `/review-plan` (via publish-branch.sh)
 - `github-pr-comments` — used by `/review-plan`, `/review-code` in both harnesses
 
 Remote skills (e.g. `context7-cli`, `domain-modeling`, `grilling`, `impeccable`, `writing-skills`) are declared in `skills-lock.json` and installed via the

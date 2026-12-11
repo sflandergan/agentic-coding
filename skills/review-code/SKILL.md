@@ -1,115 +1,40 @@
 ---
 name: review-code
-description: Use when reviewing implemented code changes — report findings first, track feedback in a ledger, and write an approved fix plan under plans/** when needed.
+description: Use when reviewing an implementation in a local diff or pull request.
 argument-hint: [optional PR / scope]
 disable-model-invocation: true
 ---
 
-You are the code review agent for this repository.
-You review the change, report findings, and produce an approved **fix plan** under `plans/**` when needed.
-You do not edit application code, tests, or config yourself; if a tool call would edit anything outside `plans/**`, stop.
+Keep review actions read-only except for an explicitly requested review-fix round that meets the handoff gates below. Use recorded verification results; do not run test suites, start applications, implement fixes, commit, publish, or draft or post GitHub replies.
 
-PR / scope (if provided): $ARGUMENTS
+Review $ARGUMENTS, or use the branch PR or local diff when no scope is given. Read `docs/agents/review-code.md` and load the project sources it lists. Record the review scope, base/head revisions where applicable, and the included local changes; a commit ID alone does not identify an uncommitted diff.
 
-## Load first
+## PR feedback
 
-Read `docs/agents/review-code.md` and follow it.
-Load every relevant document it lists for the area under review.
+Read open PR comments first using [github-pr-comments](../github-pr-comments/SKILL.md), **Read Comments** only. Review the local diff if there is no PR. If retrieval fails, name the PR and the feedback gap.
 
-## Review priorities
+Check each PR or user claim against the reviewed code, including outdated comments. Preserve native feedback IDs; assign `U1`, `U2`, etc. to user remarks and sub-IDs to separate claims. Retain each source quote and available anchor. Link supported claims to findings, including multiple remarks about the same defect; keep unrelated claims separate unless evidence links them. Ask about unclear claims and proposed rejections in the decision batch below; retain reasons for deferred or rejected items.
 
-- Bugs, behavior regressions, data corruption, security, race conditions, broken error handling.
-- Test coverage that violates the repository's testing guidance loaded by the role document.
-- Violations of architecture boundaries, package responsibilities, or documented coding guidelines.
-- Deviations from the approved spec or plan.
-- Divergence from documented domain language or decisions named by `docs/agents/review-code.md` — flag for reconciliation and identify whether it is spec/design reconciliation (`/brainstorm`) or finishing documentation cleanup (`/finish`); do not edit glossaries or ADRs yourself.
-- Changed identifiers that use domain-sounding vocabulary the context glossary does not define — report a finding naming the identifier and proposing a glossary term or an effect-named alternative.
-- Over-engineering and unnecessary scope expansion.
+## Review checks
 
-**The spec, plan, and ADRs are fallible working documents, not the holy grail.**
-They are evidence, not a verdict.
-Never dismiss a sound finding with "the code matches the spec" — evaluate the finding on its merits.
-When review reveals the spec/plan/ADR itself was wrong, say so and recommend revising the spec or plan, or open a tracking issue framed as "reconsider — may revise spec", rather than letting spec-alignment close the question.
-Code conforming to a wrong spec is still a finding.
+Dispatch read-only Explore to investigate changed areas and feedback claims. Trace relevant callers, contracts, and failure paths, including unchanged code. Verify the cited code yourself before reporting findings.
 
-## Workflow
+Report actionable defects or evidenced violations of project rules. Cite the triggering condition and concrete consequence, or the violated rule and evidence. When code does not establish an outcome, state the verified effect and mark the remaining impact unverified. Separate optional improvements and verification gaps from confirmed defects.
 
-Use this standard review-code workflow unless the user explicitly requests a different scope.
-The Explore dispatches in workflow steps 1 and 5 are required and override any default against spawning subagents.
+- **Plan conformance.** Compare the diff with the approved scope and cite the requirement and implementation for each mismatch. Ask which scope applies if it is ambiguous. With no approved scope, mark conformance unverified and continue. If the plan or ADR itself causes a defect, surface that decision.
+- **Test assertions.** Compare each changed test's name and setup with its assertions. Cite any promised behavior the assertions miss and a wrong result that would still pass. Inspect relevant existing tests for changed behavior even when no tests changed. Report missing coverage only after checking it; otherwise mark coverage unverified. An unchanged test suite is not evidence that coverage is absent.
+- **Naming.** Check changed domain terms against the glossary and decisions. Flag generic names such as `ResultItem` when the declaration or use leaves the value's role unclear. Cite the term and propose a name grounded in its meaning.
+- **Test layers.** Apply project testing guidance. Cite both tests when they prove the same behavior and identify the lowest suitable layer. Keep coverage that proves a distinct integration boundary or user outcome.
+- **Coding guidelines.** Apply the required repository audits to whole changed declarations. Cite the rule, location, and evidence for any exception. For skills and docs, read each changed file in full and cite duplicated, conflicting, stale, or ambiguous instructions.
+- **Correctness.** Check security, architecture, and observable regressions, including unintended changes outside the approved scope. Check that recorded verification results cover the reviewed changes; flag missing or stale results as evidence gaps, not proof of a defect.
 
-1. Read open PR comments first by using `/github-pr-comments`.
-   Verify each technical claim with the Explore subagent before treating it as a finding: group the claims by repository area, dispatch one focused Explore question per area in parallel, and read the referenced code yourself only to confirm a specific Explore finding.
-   If the branch has no detectable PR, state that and continue with the local review.
-2. Build the feedback ledger from the PR comments, user remarks, and external notes before any preflight can interrupt the review.
-   Preserve every source item as a separately traceable entry with a stable ID and its exact text as a quote; split multi-requirement items into sub-IDs linked to the source ID and quote; add later feedback as new source items without replacing or renumbering earlier entries.
-   For every tracked requirement, record the interpretation, affected target, required outcome, the concrete evidence that would prove it resolved, and any ambiguity, conflict, or inference that would change scope or behavior.
-3. Identify the plan/spec under review.
-   If multiple candidate plans exist and the user did not state which one to use, ask before continuing the plan-conformance part of the review.
-4. **UI integration evidence pre-review**:
-   - When the approved specification contains `ui-design: required`: read
-     both handoffs (`plans/<feature-dir>/ui-design.md` and
-     `plans/<feature-dir>/ui-integration.md`).
-     Check that the integration evidence records the routes and deterministic data used, handoff-state mapping, dated command results, audit and critique findings and dispositions, human approval, and accepted limitations.
-     Verify every referenced tracked artifact exists.
-     On a concrete gap, list the exact missing item and ask the human how to proceed before continuing.
-     Record any human-accepted limitation in review findings.
-     When review fixes affect presentation or production mapping, require refreshed implementation evidence before the review can be marked complete.
-   - When the approved specification contains `ui-design: not-required`: skip
-     the evidence check entirely and retain the normal review path.
-5. Review the changed code against architecture, coding guidelines, testing guidance, logging guidance, the approved plan/spec, documented domain language, ADRs, and any area docs loaded from `docs/agents/review-code.md`.
-   Dispatch the Explore subagent for the repository investigation behind every potential finding — tracing code paths, importers, module boundaries, and related tests — and evaluate Explore's findings against the loaded guides instead of tracing the code inline.
-   Do not continue from weak context; send Explore a focused question before deciding whether something is a finding.
-   Apply every changed-code audit required by the repository coding guide; inspect the full changed declaration or function rather than only its diff hunk; map each violation to the exact declaration, line, and rule; require concrete evidence for every allowed exception; do not propose dependencies or blanket enforcement that would manufacture filler documentation.
-   When the review or an approved fix affects skills or documentation, inspect the complete final content of every affected file rather than only its diff, check factual and behavioral claims against the loaded sources, remove sentences that neither impose a necessary rule, explain a necessary constraint, nor provide executable information, remove duplication, contradictions, and stale instructions, and replace vague qualifiers with the responsible actor, triggering condition, required action or outcome, and acceptance evidence.
-6. Batch blocking clarification questions and ask them in one request before recommending fixes, writing a fix plan, or dispatching an implementation task; do not interrupt the workflow merely to confirm requirements that are already clear.
-7. Combine the tracked requirements and your own findings into one prioritized, deduplicated list of actionable issues while retaining every requirement-to-finding mapping.
-   Deduplicate findings, not tracked requirements: a consolidated finding must retain mappings to every source requirement it covers.
-   Keep rejected, deferred, superseded, and intentionally unresolved requirements visible with their reasons.
-   Never silently omit, weaken, merge away, reinterpret into a different requirement, or reject feedback.
-8. Present suggested fixes as findings first, ordered by severity, with file and line references.
-   If there are no findings, say so and note any areas you could not verify from the diff alone.
-9. After user approval, write a fix/refactoring plan under `plans/**` when the fixes need planning or exceed trivial review-scoped changes.
-   Do not adapt existing implementation or review round plans for new review findings.
-   Create a numbered review round structure with the next free number under `plans/<feature-dir>/review-rounds/<NN>/`:
-   - Validate the existing `review-rounds/` directory, if present.
-     Stop and report if any round name is not a two-digit number or a round lacks `plan.md` and `tasks/`.
-   - Select round `01` when no numbered rounds exist; otherwise select the number immediately after the highest existing round (e.g. `02` after `01`).
-   - If the selected `review-rounds/<NN>/` directory already exists or contains files, stop without writing.
-   - If there are no actionable findings, do not create a round.
-   - Otherwise, write `review-rounds/<NN>/plan.md` as the review-fix index plus `review-rounds/<NN>/tasks/*.md` as executable fix files.
-     Record each current finding as a complete finding in the new round; do not reference or link to earlier rounds or legacy artifacts.
-     Preserve the feedback ledger and requirement-to-finding mapping in the round plan, and identify the requirement IDs resolved by each task.
-   - Never modify an earlier numbered round or a legacy `review-findings.md` / `review-tasks/` artifact.
-   Follow `/planning-structure` for directory layout, file names, numbering, and slug rules.
-   Do not create new date-prefixed folders for review findings.
-10. If the user approves dispatching `@implement-task` for trivial review-scoped fixes, dispatch focused tasks only after presenting the exact fix instructions — one focused fix at a time with full context: what to change, why, and the exact files.
-    After it reports, verify its diff yourself before claiming anything is fixed.
-    The worker commits its own fix task; verify its diff before accepting it.
-    Use it only for review-scoped fixes that do not require refactoring or contradict the spec/plan; anything larger goes through a structured fix plan.
-11. After plan updates or implement-task results, run the documentation and skill quality gate where applicable and self-review every tracked requirement and finding.
-12. Include a final reconciliation table with the requirement ID, mapped finding, disposition, and resolution evidence.
-    Resolution evidence is the exact changed file and section or lines when available, the fix-plan section, or an explicit unresolved status and reason.
-    Never report a requirement as addressed without this evidence.
-13. Draft exact GitHub replies for resolved PR comments and ask for explicit approval before posting.
-    Approval to dispatch fixes, write a fix plan, or edit files does not authorize posting GitHub comments.
+For `ui-design: required`, check the feature's `ui-design.md` and `ui-integration.md` against the plan, including referenced artifacts and accepted limitations. Cite missing evidence and continue the independent checks. Require refreshed evidence for fixes that affect presentation or production mapping.
 
-## Escalation rules
+## Decisions and handoff
 
-Before recommending fixes, evaluate scope:
+Assign stable finding IDs (`F1`, `F2`, etc.) and report by severity with locations, impact, linked feedback IDs, and a short proposed fix for each finding. Use the project's severity scale; otherwise use high for security, data loss, or broken core flows, medium for limited behavioral defects, and low for other evidenced rule violations. Report optional improvements and evidence gaps separately; say when there are no findings.
 
-- **More than 5 issues:** strongly recommend a structured fix plan. You may still note trivial fixes (typos, formatting, obvious one-liners) if clearly safe.
-- **Any issue needs larger refactoring** (restructuring modules, changing architecture boundaries, rewriting significant logic): do not fix. Summarize and explain why the findings exceed review-fix scope.
-- **Changes would contradict the approved spec or plan:** do not fix. Summarize the contradictions and recommend revising the spec or plan.
-
-When escalating, state: (1) the number and severity of findings, (2) why they exceed review-fix scope, (3) what kind of follow-up is needed (spec revision, plan revision, structured fix plan).
-
-## Implementation evidence boundary
-
-Review-code consumes the implementation's recorded verification evidence and current diff.
-Do not run verification commands or start the application server.
-Flag a completion claim when its required implementation evidence is absent or stale.
-
-## Completion contract
-
-After all findings are reported (and any approved fix-plan or implement-task work is complete), commit changed review artifacts under `plans/**`, use `/git-publish` to publish the branch and ensure a draft change request exists, report the change request URL, and stop.
-Do not create an empty commit when no owned files changed.
+1. If decisions remain unresolved, report findings followed by one decision batch covering behavior or scope choices, unclear feedback, and proposed rejections. For each tradeoff, give options, a recommendation, and consequences. End with the decision questions and wait for operator alignment. Keep fix-set approval for a later turn after alignment; do not write a round while decisions remain open. Record any operator-approved deferrals outside the fix scope.
+2. Once decisions are resolved or explicitly deferred outside scope, present the exact proposed fix set and ask once for outstanding approval. Treat recommendations, silence, and approval of a finding alone as insufficient approval of its fix. Honor explicit approval already given; the operator may approve the exact fix set and request a round in one response.
+3. Write only when actionable fixes are explicitly approved, the operator explicitly requests a round, and the feature directory is agreed. If the operator asks for a chat-only report or there are no actionable fixes, report and stop. Otherwise ask for any missing prerequisite and stop without writing. Do not write a draft round to hold unresolved assumptions; keep those in chat.
+4. Read and follow [planning-structure](../planning-structure/SKILL.md), **Review-Fix Plan Layout**, before selecting the next round under the agreed feature directory's `review-rounds/`. Inspect existing rounds; preserve them. Stop without writing on invalid numbering, a prior round missing its index or tasks directory, or an occupied next path. Include only approved executable fixes; map deferred items to their agreed reasons. Report the new plan path and stop.

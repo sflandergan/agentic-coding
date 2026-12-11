@@ -5,7 +5,7 @@
 - `docs/ARCHITECTURE.md` for architecture guidance
 - `docs/LOGGING.md` for log locations and logging expectations
 - `CONTEXT-MAP.md` for bounded context boundaries
-- `docs/adr/` for documented decisions
+- `docs/adr/index.md` — catalogue of recorded decisions; open listed ADRs as relevant
 - Area docs relevant to the bug location
 
 ## Verify
