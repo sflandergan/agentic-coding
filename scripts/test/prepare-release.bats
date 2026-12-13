@@ -9,12 +9,13 @@ setup() {
   TEST_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/prepare-release.XXXXXX")"
   FIXTURE="$TEST_ROOT/repo"
   SCRIPT="$BATS_TEST_DIRNAME/../prepare-release.sh"
-  mkdir -p "$FIXTURE/scripts" "$FIXTURE/skills/setup/test"
+  mkdir -p "$FIXTURE/scripts" "$FIXTURE/skills/setup/test" "$FIXTURE/skills/implement/test"
 
   git -C "$FIXTURE" init --quiet
   git -C "$FIXTURE" config user.email test@example.com
   git -C "$FIXTURE" config user.name test
   printf 'placeholder so the bats glob matches\n' > "$FIXTURE/skills/setup/test/dummy.bats"
+  printf 'placeholder for a second skill suite\n' > "$FIXTURE/skills/implement/test/dummy.bats"
 
   # Stub release validator: logs invocations, exits $VALIDATOR_EXIT.
   printf '#!/usr/bin/env bash\necho "validator $*" >> "$VALIDATOR_LOG"\nexit "${VALIDATOR_EXIT:-0}"\n' \
@@ -93,6 +94,14 @@ assert_manifest_unchanged() {
   assert_manifest_unchanged "$FIXTURE/manifest.json" "$TEST_ROOT/before.json"
   [ "$(grep -c validator "$VALIDATOR_LOG")" -eq 1 ]
   [ "$(grep -c bats "$BATS_LOG")" -eq 1 ]
+}
+
+@test "runs every skill's test suite in one bats invocation" {
+  run bash "$SCRIPT" v2.1.1
+
+  [ "$status" -eq 0 ]
+  grep -q "skills/setup/test/dummy.bats" "$BATS_LOG"
+  grep -q "skills/implement/test/dummy.bats" "$BATS_LOG"
 }
 
 @test "changes no manifest fields except release metadata" {
@@ -193,7 +202,7 @@ assert_manifest_unchanged() {
   [ "$(grep -c validator "$VALIDATOR_LOG")" -eq 1 ]
 }
 
-@test "propagates setup-test failure" {
+@test "propagates skill-test failure" {
   export BATS_EXIT=1
 
   run bash "$SCRIPT" v2.1.1
