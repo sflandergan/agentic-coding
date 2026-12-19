@@ -13,7 +13,8 @@ skills through the harness's supported mechanism, so OpenCode and Claude Code ca
 read the same workflow definitions without a harness-specific path assumption.
 
 User-facing skills are marked `disable-model-invocation: true` so they never
-auto-trigger and stay out of the always-loaded skill index. Hidden support and
+auto-trigger and stay out of the always-loaded skill index. Shared skills carry
+neither flag: users run them with `/name` and other skills load them. Hidden support and
 worker skills are additionally marked `user-invocable: false` so they stay out
 of the user-facing skill list and are loaded by agents on demand.
 
@@ -72,7 +73,7 @@ These shared skills are installed for Claude Code by setup:
 - `git-publish` — used by `/implement`, `/finish`, `/review-plan` (via publish-branch.sh)
 - `github-pr-comments` — used by `/review-plan`, `/review-code` in both harnesses
 
-Remote skills (e.g. `context7-cli`, `domain-modeling`, `grilling`, `impeccable`, `writing-skills`) are declared in `skills-lock.json` and installed via the
+Remote skills (e.g. `context7-cli`, `impeccable`, `writing-skills`) are declared in `skills-lock.json` and installed via the
 [`skills`](https://github.com/vercel-labs/skills) CLI (`npx skills add`). Each
 is installed through the selected harness's skill mechanism.
 
@@ -100,7 +101,8 @@ All three skills load the shared `grill-with-docs` skill on demand.
 
 All authored skills are installed through the selected harness's skill mechanism:
 
-- **User-facing:** `brainstorm`, `bugfix`, `finish`, `grill-with-docs`, `idea`, `implement`, `planner`, `review-code`, `review-plan`, `ui-design`.
+- **User-facing:** `brainstorm`, `bugfix`, `finish`, `idea`, `implement`, `planner`, `review-code`, `review-plan`, `ui-design`.
+- **Shared:** `domain-modeling`, `grill-with-docs`, `grilling`.
 - **Hidden support:** `feature-documentation`, `git-publish`, `github-pr-comments`, `implement-task`, `planning-structure`, `ui-design-task`, `verification-before-completion`.
 
 To add a newly-installed shared skill, run setup and approve the skill inventory

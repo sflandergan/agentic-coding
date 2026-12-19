@@ -51,12 +51,12 @@ and the boundary with adjacent capabilities.>
 - Include an ADR only when its decision directly constrains extension and is non-obvious beyond general guides.
 - Create or update an ADR only when all three conditions hold: changing the decision would be meaningfully costly, the result is surprising without rationale, and genuine alternatives were considered and traded off.
 - If an implemented ADR-worthy decision lacks reliable evidence of alternatives or rationale, stop and ask the owner; never fabricate a retrospective ADR.
-- Follow `ADR-FORMAT.md` when creating or updating an ADR: its file and its row in `docs/adr/index.md` change together.
+- Follow the `domain-modeling` skill's `ADR-FORMAT.md` when creating, replacing, or removing an ADR: its file and its row in `docs/adr/index.md` change together.
 
 ## Handoff checks
 
 - Every listed package or entry point exists.
-- Every ADR link resolves, its decision actually constrains the capability, and its index row matches the file.
+- Every ADR link resolves to a file, never a deleted ADR; its decision actually constrains the capability, and its index row matches the file.
 - The map does not duplicate a neighboring capability or split API/UI without independent value.
 - The feature index is synchronized atomically with every map addition, merge, rename, or removal.
 - Prose is present tense and contains no dates, branches, PRs, plans, status, tests, or verification history.

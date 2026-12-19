@@ -2,7 +2,7 @@
 
 ## Status
 
-[Proposed | Accepted | Rejected | Deprecated | Superseded by [ADR-NNNN]]`
+[Proposed | Accepted]
 
 ## Context and Problem Statement
 

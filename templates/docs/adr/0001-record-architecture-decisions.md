@@ -30,9 +30,10 @@ Chosen option: **ADR in Markdown** using the [MADR](https://adr.github.io/madr/)
 
 - Each decision gets a numbered file: `docs/adr/NNNN-title-with-dashes.md`.
 - The title is a short imperative verb phrase describing the decision.
-- The status field tracks the decision lifecycle: proposed → accepted → rejected/deprecated/superseded.
+- The status field is `Proposed` or `Accepted`.
+- When the code moves on from a decision, a new ADR records the new decision and lists the old approach under Considered Options. The old ADR file is deleted; git keeps it.
 - An ADR template is provided at `docs/adr/ADR-TEMPLATE.md`.
-- An index at `docs/adr/index.md` lists every ADR; its row is updated when an ADR is created, renamed, or changes status.
+- An index at `docs/adr/index.md` lists every ADR number; its row is updated when an ADR is created, renamed, accepted, replaced, or removed. A deleted ADR keeps its row as a tombstone (`replaced by NNNN` or `removed`, Path `deleted`), so numbers are never reused or renumbered. The next number is the highest number in the index plus one.
 
 ### Pros
 
@@ -44,7 +45,7 @@ Chosen option: **ADR in Markdown** using the [MADR](https://adr.github.io/madr/)
 ### Cons
 
 - Overhead: requires discipline to write a record for every significant decision.
-- Maintenance: superseded decisions must not be deleted; they are superseded by reference.
+- Maintenance: replacing a decision means writing a new ADR, deleting the old file, and updating its index row in the same change.
 - Discoverability gap: contributors must know to check `docs/adr/index.md`.
 
 ## Links

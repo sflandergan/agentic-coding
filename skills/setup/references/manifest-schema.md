@@ -23,7 +23,7 @@ manifest whose `schemaVersion` is unsupported before applying any category.
   These entries and the pinned third-party entries are the only skills setup
   may install. The toolkit's `.agents/skills/` self-maintenance skills are not
   manifest assets: `agent-planning`, `agent-implementation`, `agent-review`,
-  and `agent-verification` declare `metadata.internal: true` and must never be
+  `agent-verification`, and `upstream-skill-sync` declare `metadata.internal: true` and must never be
   installed or replaced in a target repository.
 - **Third-party skills in `skills`** — the pinned skill descriptors. Each
   descriptor has a `name`, `source`, `sourceType`, and required `commit`. The

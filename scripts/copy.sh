@@ -422,11 +422,13 @@ echo ""
 AUTHORED_SKILLS=(
   brainstorm
   bugfix
+  domain-modeling
   feature-documentation
   finish
   git-publish
   github-pr-comments
   grill-with-docs
+  grilling
   idea
   implement
   implement-task
