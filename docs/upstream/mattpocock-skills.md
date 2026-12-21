@@ -21,6 +21,7 @@ Source: https://github.com/mattpocock/skills
 | S5 | grill-with-docs wrapper rules | Keep ours: role doc names target docs; business artifacts use grilling only; owner-voice docs are never edited | Workflow integration specific to this toolkit |
 | S6 | ADR tombstones and numbering | Deleted ADRs keep an index row (`replaced by NNNN` or `removed`, Path `deleted`); next number = highest index number + 1; reject any upstream rule that renumbers or scans files for numbering | Stable ADR IDs; deleted numbers are never reused |
 | S7 | Cross-skill invocation phrasing | Reject "call the Skill tool with" phrasing; keep `/name` references, one per skill to invoke | `/name` works in every supported harness and matches the rest of the toolkit; "Skill tool" is a Claude Code tool name |
+| S8 | grilling round format | Keep ours: ask each round through the `question` / `AskUserQuestion` tool, recommended option first; upstream markdown round format only as the no-tool fallback | Agents given only the markdown format list questions as text instead of using the question tool |
 
 ## Sync log
 
