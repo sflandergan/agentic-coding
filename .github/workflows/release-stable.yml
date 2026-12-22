@@ -99,7 +99,7 @@ jobs:
       - name: Prepare the stable manifest
         run: |
           set -euo pipefail
-          SCRATCH="$RUNNER_TEMP/prepare-release" bash scripts/prepare-release.sh "$VERSION"
+          SCRATCH="$GITHUB_WORKSPACE/.temp/prepare-release" bash scripts/prepare-release.sh "$VERSION"
 
       - name: Commit the release-only manifest change
         run: |
