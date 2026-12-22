@@ -84,7 +84,9 @@ jobs:
             source_commit="$(printf '%s\n' "$refs" | cut -f1)"
             git fetch --quiet origin "$source_commit"
           fi
-          git checkout --quiet "$source_commit"
+          # A named branch, not detached HEAD: the skill suites run by
+          # prepare-release assume a branch checkout (finish readiness tests).
+          git checkout --quiet -B release-source "$source_commit"
           echo "SOURCE_COMMIT=$source_commit" >> "$GITHUB_ENV"
           echo "Releasing $VERSION from source commit $source_commit"
 
