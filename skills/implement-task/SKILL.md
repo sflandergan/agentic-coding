@@ -20,30 +20,43 @@ do not invent commands.
 ## Contract
 
 1. **Own exactly one plan task.** If a task file path is provided, read the task
-   file directly for the full executable steps. If task text is provided inline,
+   file directly. If task text is provided inline,
    use that. Do not read or execute unrelated tasks from the plan.
 
-2. **Edit only assigned files.** Create, modify, or delete only the files listed in
+2. **Write the code the task describes.** The task's declarations, flow, test
+   scenarios, and constraints are binding: keep its names and signatures. Function
+   bodies, private helpers, and test fixtures are yours to design, following the
+   surrounding code and the role document's coding guidance. When a task supplies
+   complete code or steps, follow those.
+
+   For each test scenario, write the test under the scenario's name, run it and see
+   it fail for the expected reason, write the smallest code that passes, and rerun
+   it. Skip the failing run only where the repository's testing guidance exempts the
+   change.
+
+   Report `NEEDS_CONTEXT` when the task leaves observable behavior undecided or its
+   declarations conflict with the code.
+
+3. **Edit only assigned files.** Create, modify, or delete only the files listed in
    the task's Files section (the "Files" heading or bold label). Do not touch files
    outside the assigned scope unless a critical dependency is missing and the
    controller explicitly approves.
 
-3. **Run role-defined verification.** Run the exact verification commands specified in the
+4. **Run role-defined verification.** Run the exact verification commands specified in the
    task (or, if none are specified, the role-defined checks from
    `docs/agents/implement-task.md`). Report the command output and exit code in your status
    report. Before reporting `DONE`, apply the `verification-before-completion` skill: do not
-   claim a test passes unless you just ran it and saw it pass. Use the testing steps and
-   verification commands the task file specifies; do not load repository testing guides
-   on your own.
+   claim a test passes unless you just ran it and saw it pass. Load only the
+   testing guides the role document or the task names.
 
-4. **Commit the task's changes.** Commit exactly the task's changes with the message the
+5. **Commit the task's changes.** Commit exactly the task's changes with the message the
    plan or caller specified, or a concise message if none was given. Do **not** push,
    create PRs, amend commits, delete branches, remove worktrees, or dispatch subagents
    other than the read-only Explore agent. Never skip commit hooks (`--no-verify`, `-n`).
    If the commit is refused by permissions or a sandbox, stop and report `BLOCKED`,
    leaving the edits uncommitted in the working tree.
 
-5. **Return a structured status report.** Report exactly one of these statuses:
+6. **Return a structured status report.** Report exactly one of these statuses:
 
    - **DONE** — Task implemented, verification passes, no concerns.
    - **DONE_WITH_CONCERNS** — Task implemented but you have doubts about correctness,
@@ -63,7 +76,8 @@ do not invent commands.
 
 - **Status:** `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, or `BLOCKED`
 - **Commit:** SHA or `none`
-- **Implemented:** concise summary
+- **Implemented:** concise summary, including behavior or public names you chose that the
+  task does not state
 - **Verification:** exact commands run and their results
 - **Files changed:** paths
 - **Concerns:** anything the caller should inspect, including anything you could

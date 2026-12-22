@@ -20,11 +20,12 @@ OpenCode task tool:
 
     | Category | What to Look For |
     |----------|------------------|
-    | Completeness | TODOs, placeholders, incomplete tasks, missing steps |
+    | Completeness | TODOs, placeholders, task fields missing from the planning-structure task format |
     | Spec Alignment | Plan covers spec requirements, no major scope creep |
-    | Task Decomposition | Tasks have clear boundaries, steps are actionable |
+    | Task Decomposition | Tasks have clear boundaries; declarations match across tasks |
     | Index/Task Consistency | Every task in `plan.md` index has a `tasks/*.md` file and vice versa; index summaries match task file content |
-    | Buildability | Could an engineer follow this plan without getting stuck? |
+    | Buildability | Could an engineer build this without guessing at observable behavior? Function and test bodies are left to them. |
+    | Decisions | Does `Decisions beyond the spec` list every choice the tasks make that the spec does not state? |
     | Test names | Does every test name state the situation and expected outcome in the repository's domain terms with concrete values, without code identifiers, internal working terms, technique words, or change history? |
 
     ## Calibration
@@ -35,7 +36,7 @@ OpenCode task tool:
     Test names are not minor wording: implementers copy them verbatim, so a test name that breaks the repository's naming rules is an issue.
 
     Approve unless there are serious gaps — missing requirements from the spec,
-    contradictory steps, placeholder content, test names that break the naming rules, or tasks so vague they can't be acted on.
+    contradictory tasks, placeholder content, test names that break the naming rules, or tasks so vague they can't be acted on.
 
     ## Required Double Check
 
@@ -56,7 +57,7 @@ OpenCode task tool:
     **Status:** Approved | Issues Found
 
     **Issues (if any):**
-    - [Task X, Step Y]: [specific issue] - [why it matters for implementation]
+    - [Task X, field]: [specific issue] - [why it matters for implementation]
 
     **Coverage gaps (if any):**
     - [Input source]: [requirement or remark] is not covered by the plan

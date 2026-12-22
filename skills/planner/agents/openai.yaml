@@ -1,5 +1,5 @@
 interface:
   display_name: "Planner"
-  short_description: "Turns an approved spec or clear requirements into a reviewable plan.md summary index plus tasks/*.md executable task files with TDD steps."
+  short_description: "Turns an approved spec or clear requirements into a reviewable plan.md summary index plus tasks/*.md files with declarations, flow, and test scenarios."
 policy:
   allow_implicit_invocation: false

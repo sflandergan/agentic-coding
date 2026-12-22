@@ -1,12 +1,12 @@
 ---
 name: planning-structure
-description: Use when writing or validating implementation or review-fix plan artifacts — directory layout, file names, index-to-task links, numbering, and slug rules.
+description: Use when writing or validating implementation or review-fix plan artifacts — directory layout, file names, task format, index-to-task links, numbering, and slug rules.
 user-invocable: false
 ---
 
 # Planning Structure
 
-This skill defines the artifact layout for multi-task implementation and review-fix plans. It does not own workflow behavior, quality rules, or role orchestration.
+This skill defines the artifact layout and task format for multi-task implementation and review-fix plans. It does not own workflow behavior, quality rules, or role orchestration.
 
 ## Implementation Plan Layout
 
@@ -23,27 +23,71 @@ plans/<feature-dir>/
 
 `plan.md` is the implementation entry point. It includes:
 
-- Standard plan header (Goal, Architecture, Tech Stack)
+- `# [Feature Name] Implementation Plan`
+- **Goal:** one sentence describing what this builds
+- **Approach:** two or three sentences
+- **Decisions beyond the spec:** choices the plan makes that the spec does not state, one line each
+- **Global constraints:** project-wide requirements that apply to every task, with exact values from the spec
 - Docs used
 - Verification baseline
-- Ordered task overview table with columns: task number/title, objective, primary files touched, task-local verification, and a link to `tasks/NN-<slug>.md`
+- Ordered task overview table with columns: checkbox, task number/title, objective, primary files touched, and a link to `tasks/NN-<slug>.md`
 
 Each task summary in the index must link to its task file using a relative path: `[tasks/01-<slug>.md](tasks/01-<slug>.md)`.
 
-### tasks/*.md (executable task files)
+### tasks/*.md (task files)
 
-Each implementation task file contains the full executable task:
+Each task file has these fields, in this order:
 
-- Task number and title
-- Objective (one sentence)
-- Exact files to create/modify/test with paths
-- Dependencies on prior tasks if any
-- Bite-sized checkbox steps with code, commands, and expected outcomes
-- TDD details for behavior changes (failing test, verify fail, implement, verify pass, commit)
-- Exact commands with expected outcomes
-- Intended commit message
+````markdown
+# Task 02: Reject orders without items
 
-Task files must be self-contained. An implementer reading only the task file must be able to execute the task without reading the surrounding plan, spec, or other task files unless the task explicitly requires additional context.
+**Objective:** Placing an order without items is refused before anything is stored.
+
+**Depends on:** Task 01 (`OrderStore`)
+
+**Files:**
+- Modify: `src/orders/service.ts` — owns the item check
+- Test: `tests/orders/service.test.ts`
+
+**Declarations:**
+
+```ts
+type PlaceOrderResult = { ok: true; order: Order } | { ok: false; reason: "no-items" };
+
+class OrderService {
+  placeOrder(draft: OrderDraft): PlaceOrderResult;
+}
+```
+
+**Flow:**
+1. `POST /orders` → `OrderService.placeOrder`.
+2. No items: return `no-items`; the adapter answers 422.
+3. Otherwise store the order and its items through `OrderStore`; the adapter answers 201.
+
+**Test scenarios:**
+- an order with no items is refused and nothing is stored
+- an order with 2 items is stored with both items
+
+**Constraints:**
+- Store the order and its items in one transaction, opened by the service.
+- Expected refusals are results, not exceptions (`docs/CODING_GUIDELINES.md`).
+
+**Verify:** `pnpm test tests/orders/service.test.ts` — all scenarios pass
+
+**Commit:** `feat: refuse orders without items`
+````
+
+- **Files:** exact paths marked Create, Modify, Delete, or Test, with each file's responsibility.
+- **Declarations:** only what the plan introduces: types and core functions this task adds or changes, signatures it uses from earlier tasks, and schema changes, in the project's language. Code already in the repository appears by name in Flow. Private helpers belong to the worker.
+- **Flow:** three to six steps from entry point to observable result, including failure paths. Each step names a collaborator and an outcome. Give algorithm steps only where they carry a decision.
+- **Test scenarios:** the test names, grouped by test file when there are several. The worker writes the bodies.
+- **Constraints:** rules that no other field states, one line each, such as transaction boundaries, ordering, and the coding guidelines that apply.
+
+A task without code, such as a documentation change, writes "None" under
+Declarations and Test scenarios and describes the content change under Flow.
+
+A worker reading only the task file, the code, and the docs it names must know
+what to build without reading the spec or other tasks.
 
 ### Numbering and slug rules
 
@@ -80,8 +124,9 @@ It includes:
 - Task overview table with links to `tasks/NN-<slug>.md`
 - Mapping from each finding/comment to a task or intentionally unresolved status with reason
 
-### Round tasks/*.md (executable fix files)
+### Round tasks/*.md (fix files)
 
-Each task file contains executable fix steps for one finding or one tightly related finding group.
-Same self-containment and numbering rules as implementation task files.
+Each task file covers one finding or one tightly related finding group.
+Use the task format under **tasks/*.md (task files)** and the numbering rules above.
+A fix that changes behavior lists the test scenario that fails before the fix and passes after it; that regression scenario is part of the approved fix.
 Task numbers restart at `01` inside each round.
