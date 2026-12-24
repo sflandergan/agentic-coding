@@ -27,7 +27,8 @@ OpenCode retirement approvals before starting the operations below.
    [conflicts.md](conflicts.md).
 2. [Install uncovered authored skills](install-assets.md#install-authored-skills)
    from the selected immutable release.
-3. [Install selected pinned third-party skills](install-assets.md#install-third-party-skills).
+3. [Install selected pinned third-party skills](install-assets.md#install-third-party-skills),
+   then [retire shadowed CLI skills](install-assets.md#retire-shadowed-cli-skills).
 4. [Copy and verify approved native assets](install-assets.md#copy-native-assets).
    Propose every manifest OpenCode native asset the target lacks, whether or
    not `managedAssets` records it.

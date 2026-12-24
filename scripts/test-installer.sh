@@ -128,7 +128,7 @@ assert "init.sh and copy.sh print deprecation warnings" \
 # ---------------------------------------------------------------------------
 # Canonical authored skill names
 # ---------------------------------------------------------------------------
-AUTHORED_SKILLS="brainstorm bugfix feature-documentation finish git-publish github-pr-comments grill-with-docs idea implement implement-task planner planning-structure review-code review-plan ui-design ui-design-task verification-before-completion"
+AUTHORED_SKILLS="brainstorm bugfix domain-modeling feature-documentation finish git-publish github-pr-comments grill-with-docs grilling idea implement implement-task planner planning-structure review-code review-plan ui-design ui-design-task verification-before-completion"
 
 # Hidden (support/worker) skills that should have user-invocable: false
 HIDDEN_SKILLS="feature-documentation git-publish github-pr-comments implement-task planning-structure ui-design-task verification-before-completion"

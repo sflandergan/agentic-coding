@@ -28,4 +28,4 @@ Suggested outline (adapt as needed):
 
 - A feature doc is written by the `finish` workflow when finishing a plan.
 - Update the doc whenever the feature's public contract, behavior, or ownership changes.
-- Do not move historical decisions out of the doc; supersede them with new ADRs and link both.
+- When a linked decision is replaced, link the new ADR instead of the deleted one.

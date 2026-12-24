@@ -11,13 +11,13 @@
 #   <version>
 #       Validate the requested version and repository state, rewrite only the
 #       manifest release metadata from main/preview to <version>/stable, and
-#       run the release validator and the setup test suite. Produces a
+#       run the release validator and the skill test suites. Produces a
 #       validated working tree for the release workflow to commit; it never
 #       commits, tags, or pushes.
 #
 # Environment overrides (used by scripts/test/prepare-release.bats):
 #   RELEASE_REPO_ROOT        repository root to operate on (default: git toplevel)
-#   SCRATCH                  scratch directory for the setup test suite
+#   SCRATCH                  scratch directory for the skill test suites
 
 set -euo pipefail
 
@@ -83,7 +83,7 @@ prepare_release() {
   [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
     fail "version must match ^v[0-9]+\\.[0-9]+\\.[0-9]+\$ : $version"
 
-  command -v bats >/dev/null 2>&1 || fail "bats is required to run the setup test suite."
+  command -v bats >/dev/null 2>&1 || fail "bats is required to run the skill test suites."
   [[ -f "$MANIFEST" ]] || fail "release manifest does not exist: $MANIFEST"
 
   # The source state must be the preview development manifest.
@@ -110,8 +110,8 @@ prepare_release() {
     fail "release validation failed for $version."
 
   mkdir -p "$SCRATCH"
-  SCRATCH="$SCRATCH" bats "$REPO_ROOT"/skills/setup/test/*.bats ||
-    fail "setup test suite failed for $version."
+  SCRATCH="$SCRATCH" bats "$REPO_ROOT"/skills/*/test/*.bats ||
+    fail "skill test suites failed for $version."
 
   echo "PASS: prepared stable release manifest for $version."
 }

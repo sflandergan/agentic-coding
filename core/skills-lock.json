@@ -8,20 +8,6 @@
       "commit": "dedb03d589e6e03e8fb5a2b858bd3c853ac6893e",
       "computedHash": "f22d21491528a0aaaf21a2a7c546428ffd208852473d6afbaf5e2d4845388639"
     },
-    "domain-modeling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "commit": "272f99b22574f50e4266791c86b9302682970e23",
-      "computedHash": "67343881f5def98487d56243155716110afbcbf22ec92421c882d532b941cb17"
-    },
-    "grilling": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/grilling/SKILL.md",
-      "commit": "272f99b22574f50e4266791c86b9302682970e23",
-      "computedHash": "bf1e75d96966edd298902d63348c828921b8b095d7306d0cdd56b4a591a7a82b"
-    },
     "impeccable": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",

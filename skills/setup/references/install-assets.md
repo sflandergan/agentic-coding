@@ -63,8 +63,8 @@ printf '%s\n' "$listing"
 
 Proceed with the wildcard only when the listing matches the manifest's
 authored inventory. Stop if discovery fails or lists any repo-internal skill
-(`agent-planning`, `agent-implementation`, `agent-review`, or
-`agent-verification`). Keep `INSTALL_INTERNAL_SKILLS` unset for the install.
+(`agent-planning`, `agent-implementation`, `agent-review`,
+`agent-verification`, or `upstream-skill-sync`). Keep `INSTALL_INTERNAL_SKILLS` unset for the install.
 
 Install the approved authored skills in one command per scope. Repeat
 `--agent` once per uncovered harness and append `--global` for global scope.
@@ -91,6 +91,50 @@ npx skills add "https://github.com/${source}/tree/${entry_commit}" --skill "${sk
 
 Use the manifest `source`, `commit` (as `entry_commit`), and `name` fields.
 Append `--global` for global scope.
+
+## Retire shadowed CLI skills
+
+Run this after [Install authored skills](#install-authored-skills), which
+already replaced the copy for every harness that installs authored skills
+through the Vercel CLI. A CLI-installed skill shadows the plugin when its lock
+entry name is in the selected manifest's `skills.authored` inventory and its
+`source` is not the toolkit's `owner/repo` from `$toolkit_remote`. Find them in
+the lock:
+
+```bash
+toolkit_source="${toolkit_remote#https://github.com/}"
+toolkit_source="${toolkit_source%.git}"
+jq -r --arg toolkit "$toolkit_source" --slurpfile manifest "$manifest_path" '
+  ($manifest[0].skills.authored | map(.name)) as $authored
+  | .skills | to_entries[]
+  | select((.key | IN($authored[])) and .value.source != $toolkit)
+  | [.key, .value.source] | @tsv
+' "$lock_path"
+```
+
+For each result, present a [conflicts.md](conflicts.md) difference summary
+naming the skill, its lock source, and the plugin skill it shadows, then
+propose removing the copy from every agent:
+
+```bash
+npx skills remove --skill "${skill_name}" --yes
+```
+
+Append `--global` for global scope. After removal, confirm the lock entry and
+the skill directories are gone:
+
+```bash
+jq -e --arg name "$skill_name" '.skills | has($name) | not' "$lock_path"
+```
+
+For project scope, also confirm `.agents/skills/<name>` and each selected
+harness's project skill link are absent.
+
+When the user declines, keep the skill and record a `retained` entry: `assetId`
+`skill:<name>`, `target` `.agents/skills/<name>` for project scope or the
+harness-logical skill path for global scope, `observedSource` the lock source,
+and `reason` `shadows-authored-skill`. Name each retained shadow in the final
+report as a duplicate skill name that the user can remove later.
 
 ## Copy native assets
 
@@ -128,7 +172,7 @@ manifest_skills="$(
   jq -r '.skills.authored[].name, .skills.thirdParty[].name' "$manifest_path" \
     | LC_ALL=C sort -u
 )"
-repo_internal_skills=$'agent-implementation\nagent-planning\nagent-review\nagent-verification'
+repo_internal_skills=$'agent-implementation\nagent-planning\nagent-review\nagent-verification\nupstream-skill-sync'
 unexpected=""
 while IFS= read -r installed; do
   [ -n "$installed" ] || continue

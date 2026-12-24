@@ -61,19 +61,16 @@ unexamined assumptions waste the most work.
 
 Stress-test the drafted design **after it is presented (step 5) and before the spec is
 written (step 6)**. Grilling may send you back to revise and re-present the design. Scale the
-depth to the change — trivial features get a light touch; hard or fuzzy ones get a relentless
-interrogation. Two dimensions:
+depth to the change — trivial features get one short round; hard or fuzzy ones get a relentless
+interrogation. Run the `/grill-with-docs` skill once: it runs one grilling session, in
+rounds, that covers both dimensions:
 
 - **Design rigor.** Interrogate the approach itself: architecture, boundaries, edge cases,
-  error handling, and failure modes. Walk each branch of the design, resolving dependencies
-  one at a time; for each question offer your recommended answer. If a question can be
-  answered from the codebase, explore the codebase instead of asking.
-- **Domain language.** Invoke the `grill-with-docs` skill to challenge the design's terms
-  against the domain model. Always do at least a quick glossary check — does the language
-  match the terms defined in the glossary docs your role doc names? Ramp to relentless
-  interrogation, and update the glossary / add a decision record inline, only when the
+  error handling, and failure modes.
+- **Domain language.** Challenge the design's terms against the context glossaries
+  (`CONTEXT.md` files) your role doc names. Always do at least a quick check that the
+  design's language matches their terms; ramp to relentless interrogation only when the
   session introduces new or fuzzy domain terms or makes a real, hard-to-reverse decision.
-  Keep the glossary a glossary only — never a spec.
 
 ## UI-design classification
 

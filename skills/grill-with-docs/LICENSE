@@ -1,7 +1,7 @@
 This skill is vendored from https://github.com/mattpocock/skills
-(skills/engineering/grill-with-docs) and has been modified locally for this
-repository (see the "Project layout (this repo)" section in SKILL.md). It is
-distributed under the original MIT License, reproduced below.
+(skills/engineering/grill-with-docs) and is maintained as a fork in this repository. Upstream sync
+decisions and local modifications are recorded in
+docs/upstream/mattpocock-skills.md. It is distributed under the original MIT License, reproduced below.
 
 ----
 

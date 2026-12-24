@@ -135,7 +135,7 @@ project default and the four agent models shown.
 
 The authored skills live under the release's canonical `skills/` tree:
 
-`brainstorm`, `bugfix`, `feature-documentation`, `finish`, `git-publish`, `github-pr-comments`, `grill-with-docs`, `idea`, `implement`, `implement-task`, `planner`, `planning-structure`, `review-code`, `review-plan`, `setup`, `ui-design`, `ui-design-task`, `verification-before-completion`
+`brainstorm`, `bugfix`, `domain-modeling`, `feature-documentation`, `finish`, `git-publish`, `github-pr-comments`, `grill-with-docs`, `grilling`, `idea`, `implement`, `implement-task`, `planner`, `planning-structure`, `review-code`, `review-plan`, `setup`, `ui-design`, `ui-design-task`, `verification-before-completion`
 
 The `setup` skill installs skills through the Vercel `skills` CLI. Claude Code
 and Codex plugins can provide the authored skills for their harnesses; setup
@@ -303,6 +303,21 @@ Failed operations report their actual on-disk result and keep the prior recorded
 release unchanged; incomplete required work is not reported as successful.
 Scratch is removed after successful verification and retained for recovery after
 a failure.
+
+### Upgrading to 4.2
+
+- `domain-modeling` and `grilling` are now authored skills maintained as forks
+  of `mattpocock/skills`. Harnesses that receive authored skills through the
+  Vercel CLI get the toolkit copy. On plugin harnesses, setup proposes removing
+  the old `mattpocock/skills` copy so that only the plugin skill keeps the name.
+- Grilling now asks a numbered round of questions at a time, each with a
+  recommended answer.
+- ADRs are no longer superseded in place. When the code moves on, write a new
+  ADR, delete the old file, and keep its `docs/adr/index.md` row as a tombstone
+  (`replaced by NNNN` or `removed`, Path `deleted`). Numbers come from the index
+  and are never reused. Existing installs keep their own ADR `0001`, which still
+  says superseded ADRs must not be deleted: replace it under the new rule (a new
+  ADR, with `0001` left as a tombstone row).
 
 ## Installation scope and harness support
 
@@ -507,7 +522,7 @@ Claude Code permissions live in `.claude/settings.json`; keep them aligned with 
 Under `.agents/skills/` (with local `.claude/skills/` links for this repository's
 self-maintenance runtime only):
 
-The four `agent-*` skills are repo-internal: their frontmatter declares
+The four `agent-*` skills and `upstream-skill-sync` are repo-internal: their frontmatter declares
 `metadata.internal: true`, so the Vercel CLI hides them from `--list` and from
 `--skill '*'` when the CLI meets the manifest's `skillsCli >=1.6.0`
 requirement. Setup never installs them into a target repository.
@@ -518,6 +533,7 @@ requirement. Setup never installs them into a target repository.
 | `agent-implementation` | Controller orchestration, worker status handling, skill evaluation gate, and completion |
 | `agent-verification` | Evidence-before-claims gate, skill evaluation results, verification commands, and smoke runs |
 | `agent-review` | Plan + diff review checklist, including skill evaluation evidence, aligned to `AGENTS.md` |
+| `upstream-skill-sync` | Port upstream commits into forked skills, driven by the decision ledger under `docs/upstream/` |
 | `github-pr-comments` | PR comment fetching, classification, and reply workflow (symlink to `skills/github-pr-comments`) |
 | `finish` | Finalize a reviewed change: sync-invariant check, plan cleanup, freshness, verification, publish and mark ready (symlink to `skills/finish`; role doc `docs/agents/finish.md`) |
 | `git-publish` | Guarded branch publication used by `finish` (symlink to `skills/git-publish`) |
@@ -532,7 +548,7 @@ Invoke in Claude Code with `/agent-planning`, `/agent-implementation`, `/agent-v
 Two lockfiles track remote skills at different scopes and are not expected to match:
 
 - `skills-lock.json` — remote skills installed in this repo for self-maintenance. Currently tracks `test-driven-development` and `writing-skills` (both from `obra/superpowers`).
-- `core/skills-lock.json` — remote skills installed into target repos by the toolkit. Currently tracks `context7-cli`, `domain-modeling` and `grilling` (from `mattpocock/skills`), `impeccable` (from `pbakaus/impeccable`), and `test-driven-development` and `writing-skills` (from `obra/superpowers`).
+- `core/skills-lock.json` — remote skills installed into target repos by the toolkit. Currently tracks `context7-cli`, `impeccable` (from `pbakaus/impeccable`), and `test-driven-development` and `writing-skills` (from `obra/superpowers`).
 
 When updating skills, edit only the lockfile for the scope you changed.
 
