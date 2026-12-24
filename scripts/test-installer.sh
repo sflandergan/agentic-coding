@@ -131,7 +131,7 @@ assert "init.sh and copy.sh print deprecation warnings" \
 AUTHORED_SKILLS="brainstorm bugfix domain-modeling feature-documentation finish git-publish github-pr-comments grill-with-docs grilling idea implement implement-task planner planning-structure review-code review-plan ui-design ui-design-task verification-before-completion"
 
 # Hidden (support/worker) skills that should have user-invocable: false
-HIDDEN_SKILLS="feature-documentation git-publish github-pr-comments implement-task planning-structure ui-design-task verification-before-completion"
+HIDDEN_SKILLS="feature-documentation github-pr-comments implement-task planning-structure ui-design-task verification-before-completion"
 
 # ---------------------------------------------------------------------------
 # Execute piped init and capture output; return staged target path on stdout.

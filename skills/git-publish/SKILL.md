@@ -1,7 +1,6 @@
 ---
 name: git-publish
-description: Use when a workflow must publish the current non-protected branch to GitHub, ensure a PR exists, or force-update a retained PR head branch under a lease.
-user-invocable: false
+description: Use when the user or a workflow must publish the current non-protected branch to GitHub, ensure a PR exists, or force-update a retained PR head branch under a lease.
 ---
 
 # Publish the Current Branch

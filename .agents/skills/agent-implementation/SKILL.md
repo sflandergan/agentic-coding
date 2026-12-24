@@ -70,5 +70,5 @@ Treat every worker escalation as actionable. If the worker said it's stuck, some
 After all tasks complete and final verification passes:
 
 1. Commit all changes.
-2. If the human asked for publishing, run `scripts/publish-branch.sh`.
+2. If the human asked for publishing, use the `git-publish` skill.
 3. Report the final verification evidence and PR URL when one was created.

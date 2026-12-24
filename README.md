@@ -511,7 +511,7 @@ primary workflow agents. `opencode.json` carries the `build` permissions, the `e
 
 | Agent | Runtime | Purpose |
 |---|---|---|
-| `build` | OpenCode | Loads the `agent-*` skills, edits, commits, and publishes through `scripts/publish-branch.sh` |
+| `build` | OpenCode | Loads the `agent-*` skills, edits, commits, and publishes through the `git-publish` skill |
 | `explore` | OpenCode (`opencode.json`, `.opencode/prompts/explore.md`), Claude Code (`.claude/agents/explore.md`) | Read-only repository investigator |
 | `implement-task` | OpenCode (`.opencode/agents/implement-task.md`), Claude Code (`.claude/agents/implement-task.md`) | Worker for exactly one task — verifies, commits, reports |
 

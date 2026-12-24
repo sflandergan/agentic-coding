@@ -31,6 +31,7 @@ of the user-facing skill list and are loaded by agents on demand.
 | `/review-code` | Review a diff/PR → findings and operator decisions; local fix-plan handoff only on request and scope approval |
 | `/review-plan` | Review + finalize the implementation plan |
 | `/ui-design` | Presentation design → HTML/CSS mockups, design tokens; dispatches `@ui-design-task` workers |
+| `/git-publish` | Publish the current branch → draft PR, or lease-safe update of a retained PR head (also loaded by others) |
 | `/grill-with-docs` | Domain grilling against DDD docs (loaded on demand by others) |
 
 ### Support and Worker Skills (hidden, `user-invocable: false`)
@@ -40,7 +41,6 @@ These are loaded on demand by agents, never invoked directly by the user:
 | Skill | Purpose |
 |---|---|
 | `feature-documentation` | Compact capability maps under `docs/features/` |
-| `git-publish` | Guarded Git/GitHub branch publication with draft PR creation and lease-safe retained-head updates |
 | `github-pr-comments` | PR comment fetching, classification, and reply |
 | `implement-task` | Single-task implementation worker (dispatched by implement controller) |
 | `ui-design-task` | Presentation-only worker (dispatched by ui-design controller) |
@@ -102,8 +102,8 @@ All three skills load the shared `grill-with-docs` skill on demand.
 All authored skills are installed through the selected harness's skill mechanism:
 
 - **User-facing:** `brainstorm`, `bugfix`, `finish`, `idea`, `implement`, `planner`, `review-code`, `review-plan`, `ui-design`.
-- **Shared:** `domain-modeling`, `grill-with-docs`, `grilling`.
-- **Hidden support:** `feature-documentation`, `git-publish`, `github-pr-comments`, `implement-task`, `planning-structure`, `ui-design-task`, `verification-before-completion`.
+- **Shared:** `domain-modeling`, `git-publish`, `grill-with-docs`, `grilling`.
+- **Hidden support:** `feature-documentation`, `github-pr-comments`, `implement-task`, `planning-structure`, `ui-design-task`, `verification-before-completion`.
 
 To add a newly-installed shared skill, run setup and approve the skill inventory
 change. The harness manages its installed skill directory.
