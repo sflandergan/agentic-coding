@@ -24,6 +24,7 @@ OpenCode task tool:
     | Spec Alignment | Plan covers spec requirements, no major scope creep |
     | Task Decomposition | Tasks have clear boundaries; declarations match across tasks |
     | Index/Task Consistency | Every task in `plan.md` index has a `tasks/*.md` file and vice versa; index summaries match task file content |
+    | Diagrams | The file tree lists exactly the files in the tasks; every new or modified function in a call flow is declared in a task |
     | Buildability | Could an engineer build this without guessing at observable behavior? Function and test bodies are left to them. |
     | Decisions | Does `Decisions beyond the spec` list every choice the tasks make that the spec does not state? |
     | Test names | Does every test name state the situation and expected outcome in the repository's domain terms with concrete values, without code identifiers, internal working terms, technique words, or change history? |

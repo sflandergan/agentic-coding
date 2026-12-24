@@ -38,7 +38,11 @@ not invoke brainstorming automatically.
 4. **Map the file structure.** Before defining tasks, decide which files are
    created or modified and each one's responsibility. Design units with clear
    boundaries; prefer smaller, focused files; files that change together live
-   together; follow established patterns in existing codebases.
+   together; follow established patterns in existing codebases. When a unit both
+   talks to an external system and interprets what comes back (parsing HTML or a
+   file format, extracting embedded data, judging whether an answer means
+   success), plan the interpretation as its own
+   unit with its own declaration and tests.
 5. **Write the plan** in the `/planning-structure` format: the `plan.md` index
    plus `tasks/NN-<slug>.md` files.
 6. **Self-review** (below), fix inline, and report.
@@ -131,8 +135,8 @@ Choose test scenarios using the testing guidance listed in
 
 Decide in the plan whatever a reviewer would want to approve or another task
 depends on: files, shared types, core function signatures, observable behavior
-including failures, and constraints. Leave to the worker whatever stays inside
-one task: function bodies, test bodies, fixtures, and private helpers.
+including failures, and constraints. Leave to the worker function bodies, test
+bodies, fixtures, and mechanical helpers.
 
 State each decision concretely. "Refuse an order without items with status 422
 and store nothing" is a decision; "handle edge cases", "add validation", and
@@ -151,7 +155,12 @@ subagent dispatch:
    tasks.
 4. **Index/task consistency:** Does every task in the plan index have a
    corresponding task file? Does every task file have a summary in the index?
-   Flag any mismatch as a blocking issue.
+   Flag any mismatch as a blocking issue. The file tree lists exactly the files
+   in the tasks' **Files** fields, and every new or modified function in a call
+   flow is declared in the task that adds or changes it, with the same label.
+   Overview lines hold only what the `/planning-structure` notation allows.
+   For each step under a task's **Flow**, find the diagram line that decides it
+   or carries its state; add the line when it is missing.
 5. **Test names:** read every test scenario name against the test-naming rules and
    domain glossaries listed in `docs/agents/planner.md`. Each name
    must state the situation and the expected outcome in domain terms with the

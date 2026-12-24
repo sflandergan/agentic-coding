@@ -29,6 +29,7 @@ review-fix plan, the `plan.md` and linked `tasks/*.md` in the specific
   section or an unresolved fork is not implementable — flag it as blocking.
 - **Split plans:** verify that every task in the `plan.md` index has a corresponding `tasks/*.md` file and vice versa.
   Flag index/task disagreement as blocking ambiguity.
+  In a feature plan, compare the file tree with the tasks' **Files** fields, and each call flow with the tasks' declarations and steps. A file on only one side, a new or modified function in a call flow that no task declares, and a step whose deciding function or carried state is missing from the task's diagram are the same kind of disagreement.
 - Flag divergence between the spec/plan and the documented domain language or decisions named by `docs/agents/review-plan.md`.
   Recommend reconciliation and identify whether it is spec/design reconciliation (`/brainstorm`) or finishing documentation cleanup (`/finish`); do not edit glossaries or ADRs yourself.
 
