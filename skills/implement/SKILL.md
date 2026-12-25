@@ -34,6 +34,7 @@ this packet:
 - the task file path, e.g. `tasks/01-<slug>.md`, relative to the directory that
   contains the plan (this works the same for `review-rounds/<NN>/plan.md`); for
   a legacy single-file plan, the task's text inline;
+- the plan's **Global constraints**, copied inline, when it has that section;
 - the affected docs and other context, as file paths;
 - the branch state;
 - a request for the worker's compact report.
@@ -63,7 +64,9 @@ The worker's report is a claim; the diff and current command output are the
 evidence. Before moving to the next task, confirm:
 
 1. Every task requirement is implemented, with nothing missing, extra, or
-   misunderstood.
+   misunderstood: the declarations match, the flow and constraints hold, and
+   each test scenario has a test that asserts its stated outcome. Private
+   helpers and code structure inside the task are the worker's choice.
 2. Completion and test claims hold: rerun the task's checks yourself, and
    resolve every item the worker marked unverified.
 3. Every changed-code audit the role document requires is applied, with its
@@ -197,8 +200,9 @@ base directory. It pushes the branch and creates a draft PR when none exists.
 - **Explore:** use it only for read-only research that answers a factual
   question acceptance depends on. It never reviews, audits, corrects, or
   substitutes for a missing capability.
-- **Commits:** one focused commit per task, made by its worker; workers follow
-  the plan's TDD steps and the role document's testing guidance.
+- **Commits:** one focused commit per task, made by its worker; workers
+  write the planned test scenarios test-first, following the role document's
+  testing guidance.
 - **Git:** prefer `git mv` / `git rm` for tracked paths. Publish only through
   `git-publish`, never with raw `git push` or `gh pr create`. `gh` is for
   reading PR data and the PR-description script. Use `git-publish`'s

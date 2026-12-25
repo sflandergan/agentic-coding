@@ -20,13 +20,16 @@ review-fix plan, the `plan.md` and linked `tasks/*.md` in the specific
 ## Review goals
 
 - **Specs:** clarity, completeness, scope, non-goals, architecture fit, data boundaries, missing edge cases, testability.
-- **Plans:** spec coverage, task decomposition, TDD quality, exactness of steps, commit boundaries, required verification, and whether the implementer can execute without guessing.
+- **Plans:** spec coverage, task decomposition, test scenarios, declarations that match across tasks, commit boundaries, required verification, and whether the implementer knows what to build without guessing at behavior.
+  Check task files against the [planning-structure](../planning-structure/SKILL.md) task format. Function and test bodies are the worker's job: their absence is not a finding, and their presence in a new plan is an advisory one.
+  For a feature plan, compare the tasks with the spec and report every reviewer-relevant choice missing from **Decisions beyond the spec**.
   Assess proposed coverage against the repository's testing guidance loaded by the role document.
-- **Test names:** check every `it`, `test`, and `describe` name against the repository's test-naming rules and domain glossary; a name that uses code identifiers, internal working terms, technique words, or change history, or that does not state the situation and expected outcome, is a blocking finding.
+- **Test names:** check every test scenario name against the repository's test-naming rules and domain glossary; a name that uses code identifiers, internal working terms, technique words, or change history, or that does not state the situation and expected outcome, is a blocking finding.
 - **Open questions are a blocking finding:** a plan containing an Open Questions
   section or an unresolved fork is not implementable — flag it as blocking.
 - **Split plans:** verify that every task in the `plan.md` index has a corresponding `tasks/*.md` file and vice versa.
   Flag index/task disagreement as blocking ambiguity.
+  In a feature plan, compare the file tree with the tasks' **Files** fields, and each call flow with the tasks' declarations and steps. A file on only one side, a new or modified function in a call flow that no task declares, and a step whose deciding function or carried state is missing from the task's diagram are the same kind of disagreement.
 - Flag divergence between the spec/plan and the documented domain language or decisions named by `docs/agents/review-plan.md`.
   Recommend reconciliation and identify whether it is spec/design reconciliation (`/brainstorm`) or finishing documentation cleanup (`/finish`); do not edit glossaries or ADRs yourself.
 

@@ -51,12 +51,11 @@ The `ui-design` workflow verifies presentation output differently from code:
 
 ## Support and Worker Skills
 
-Seven skills are marked `user-invocable: false` and are never invoked directly:
+Some skills are marked `user-invocable: false` and are never invoked directly:
 
 | Skill | Visibility | Dispatched By |
 |---|---|---|
 | `feature-documentation` | Hidden support | `finish` |
-| `git-publish` | Hidden support | `implement`, `finish`, `review-plan` |
 | `github-pr-comments` | Hidden support | `review-plan`, `review-code` |
 | `implement-task` | Hidden worker | `implement` controller |
 | `ui-design-task` | Hidden worker | `ui-design` controller |

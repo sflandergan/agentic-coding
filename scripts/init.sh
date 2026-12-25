@@ -246,7 +246,6 @@ done
 echo "Verifying hidden support skill frontmatter..."
 HIDDEN_SKILLS=(
   "feature-documentation"
-  "git-publish"
   "github-pr-comments"
   "implement-task"
   "planning-structure"
